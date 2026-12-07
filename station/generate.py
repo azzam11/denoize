@@ -279,23 +279,43 @@ Reply as JSON exactly like this:
 
 MATERIAL:
 {chr(10).join(material)}"""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}}).encode()
-    for attempt in range(3):
-        req = urllib.request.Request(url, data=body, method="POST",
-                                     headers={"Content-Type": "application/json", "x-goog-api-key": key, "User-Agent": UA})
-        try:
-            with urllib.request.urlopen(req, timeout=180) as r:
-                data = json.loads(r.read())
-            break
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")[:600]
-            if e.code in (429, 500, 503) and attempt < 2:
-                log(f"  Gemini busy ({e.code}), retrying in 40s…")
-                time.sleep(40)
+    # Busy servers are common on the free tier: wait and retry, then fall back to the lighter model.
+    models = [model] + [m for m in ("gemini-flash-lite-latest",) if m != model]
+    data, last = None, ""
+    for m in models:
+        for wait in (0, 30, 90, 180):
+            if wait:
+                log(f"  Gemini is busy, trying {m} again in {wait}s")
+                time.sleep(wait)
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                                         data=body, method="POST",
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": key, "User-Agent": UA})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    data = json.loads(r.read())
+                break
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode(errors="replace")
+                try:
+                    last = json.loads(detail)["error"]["message"]
+                except Exception:
+                    last = detail[:200]
+                if e.code in (429, 500, 503):
+                    continue
+                if e.code == 404:  # model name not available: try the next one
+                    break
+                raise RuntimeError(f"Gemini refused the request ({e.code}): {last}")
+            except (urllib.error.URLError, TimeoutError) as e:
+                last = str(e)
                 continue
-            raise RuntimeError(f"Gemini error {e.code}: {detail}")
+        if data:
+            if m != model:
+                log(f"  Script written with {m}")
+            break
+    if not data:
+        raise RuntimeError(f"Gemini was too busy to write the script ({last.strip()}). The station tries again at the next hourly check.")
     text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
     text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
     return json.loads(text)
