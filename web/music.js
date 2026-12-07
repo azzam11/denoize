@@ -40,11 +40,12 @@
 
   Music.prototype.level = function () {
     if (!this.ctx) return;
-    var target = this.on && !this.paused ? this.volume * 0.5 : 0;
+    var target = this.on && !this.paused && !this.muted ? this.volume * 0.5 : 0;
     this.master.gain.setTargetAtTime(target, this.ctx.currentTime, 0.6);
   };
 
   Music.prototype.setPaused = function (p) { this.paused = p; this.level(); };
+  Music.prototype.setMuted = function (m) { this.muted = m; this.level(); };
 
   Music.prototype.setSpeaking = function (speaking) {
     if (!this.ctx) return;

@@ -6,15 +6,31 @@
   "schedule": {
     "bulletin_every_hours": 4,
     "minutes_per_bulletin": 10,
-    "quiet_hours": { "from": "23:00", "until": "07:00" },
+    "quiet_hours": {
+      "from": "23:00",
+      "until": "07:00"
+    },
     "keep_episodes": 6
   },
-  "voice": { "name": "af_bella", "speed": 0.92 },
-  "music": { "on": true, "mood": "calm-pad", "volume": 0.35, "duck": true },
+  "voice": {
+    "name": "af_bella",
+    "speed": 0.92
+  },
+  "music": {
+    "on": true,
+    "mood": "calm-pad",
+    "volume": 0.35,
+    "duck": true,
+    "between": true
+  },
   "screen": {
     "bumpers": true,
     "subtitle": true,
-    "pictures": { "demos": true, "article_photos": false, "openverse": true }
+    "pictures": {
+      "demos": true,
+      "article_photos": false,
+      "openverse": true
+    }
   },
   "sections": [
     {
@@ -25,11 +41,31 @@
       "stories": 4,
       "focus": "The biggest creative generative-AI news: image, video, 3D, audio and design tools.",
       "feeds": [
-        { "kind": "google_news", "query": "generative AI video model", "on": true },
-        { "kind": "google_news", "query": "AI image generator", "on": true },
-        { "kind": "google_news", "query": "Runway OR Midjourney OR Pika OR Kling OR Veo OR Sora", "on": true },
-        { "kind": "google_news", "query": "Figma AI", "on": true },
-        { "kind": "rss", "url": "https://the-decoder.com/feed/", "on": true }
+        {
+          "kind": "google_news",
+          "query": "generative AI video model",
+          "on": true
+        },
+        {
+          "kind": "google_news",
+          "query": "AI image generator",
+          "on": true
+        },
+        {
+          "kind": "google_news",
+          "query": "Runway OR Midjourney OR Pika OR Kling OR Veo OR Sora",
+          "on": true
+        },
+        {
+          "kind": "google_news",
+          "query": "Figma AI",
+          "on": true
+        },
+        {
+          "kind": "rss",
+          "url": "https://the-decoder.com/feed/",
+          "on": true
+        }
       ]
     },
     {
@@ -40,10 +76,26 @@
       "stories": 3,
       "focus": "ComfyUI and node-based workflows: releases, new custom nodes, workflows people are sharing.",
       "feeds": [
-        { "kind": "rss", "url": "https://github.com/Comfy-Org/ComfyUI/releases.atom", "on": true },
-        { "kind": "rss", "url": "https://www.reddit.com/r/comfyui/top/.rss?t=day", "on": true },
-        { "kind": "rss", "url": "https://www.reddit.com/r/StableDiffusion/top/.rss?t=day", "on": true },
-        { "kind": "google_news", "query": "ComfyUI", "on": true }
+        {
+          "kind": "rss",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases.atom",
+          "on": true
+        },
+        {
+          "kind": "rss",
+          "url": "https://www.reddit.com/r/comfyui/top/.rss?t=day",
+          "on": true
+        },
+        {
+          "kind": "rss",
+          "url": "https://www.reddit.com/r/StableDiffusion/top/.rss?t=day",
+          "on": true
+        },
+        {
+          "kind": "google_news",
+          "query": "ComfyUI",
+          "on": true
+        }
       ]
     },
     {
@@ -54,10 +106,26 @@
       "stories": 3,
       "focus": "Fast-rising new GitHub projects for creative AI.",
       "feeds": [
-        { "kind": "github", "query": "topic:comfyui", "on": true },
-        { "kind": "github", "query": "topic:generative-ai", "on": true },
-        { "kind": "github", "query": "topic:stable-diffusion", "on": true },
-        { "kind": "github", "query": "text-to-video OR image-generation", "on": true }
+        {
+          "kind": "github",
+          "query": "topic:comfyui",
+          "on": true
+        },
+        {
+          "kind": "github",
+          "query": "topic:generative-ai",
+          "on": true
+        },
+        {
+          "kind": "github",
+          "query": "topic:stable-diffusion",
+          "on": true
+        },
+        {
+          "kind": "github",
+          "query": "text-to-video OR image-generation",
+          "on": true
+        }
       ]
     },
     {
@@ -68,10 +136,23 @@
       "stories": 3,
       "focus": "Trending models and Spaces on Hugging Face, plus one interesting paper explained simply.",
       "feeds": [
-        { "kind": "hf_models", "on": true },
-        { "kind": "hf_spaces", "on": true },
-        { "kind": "hf_papers", "on": true },
-        { "kind": "rss", "url": "https://huggingface.co/blog/feed.xml", "on": true }
+        {
+          "kind": "hf_models",
+          "on": true
+        },
+        {
+          "kind": "hf_spaces",
+          "on": true
+        },
+        {
+          "kind": "hf_papers",
+          "on": true
+        },
+        {
+          "kind": "rss",
+          "url": "https://huggingface.co/blog/feed.xml",
+          "on": true
+        }
       ]
     }
   ]

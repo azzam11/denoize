@@ -3,7 +3,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var voice = $("voice"), music = new window.DenoizeMusic();
   var cfg = {}, index = [], ep = null, played = {}, shownLine = -2, shownStory = -2, bumperSeg = -1;
-  var started = false, cache = {};
+  var started = false, cache = {}, mode = "playing";
 
   /* ---------- data ---------- */
   function get(url) { return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
@@ -12,20 +12,17 @@
   function loadEpisode(id) { return cache[id] ? Promise.resolve(cache[id]) : get("episodes/" + id + "/episode.json").then(function (e) { cache[id] = e; return e; }); }
   function status() { return get("status.json").catch(function () { return null; }); }
 
-  function pickNext() {
-    if (!index.length) return null;
-    for (var i = 0; i < index.length; i++) if (!played[index[i].id]) return index[i];     // newest unheard first
-    var at = -1; for (var j = 0; j < index.length; j++) if (ep && index[j].id === ep.id) at = j;
-    return index[(at + 1) % index.length];                                                  // then loop the recent ones
-  }
+  function newest() { return index.length && !played[index[0].id] ? index[0] : null; } // only the latest bulletin plays by itself
 
-  function play(entry) {
-    if (!entry) return waitForFirst();
+  function play(entry, from) {
+    if (!entry) return index.length ? enterBetween() : waitForFirst();
+    leaveBetween();
     return loadEpisode(entry.id).then(function (e) {
       ep = e; played[e.id] = true; shownLine = -2; shownStory = -2; bumperSeg = -1;
       $("stack").innerHTML = "";
       drawTabs(); drawProgress();
       voice.src = e.audio;
+      if (from) voice.addEventListener("loadedmetadata", function once() { voice.removeEventListener("loadedmetadata", once); voice.currentTime = from; });
       voice.play().catch(function () {});
     });
   }
@@ -182,7 +179,7 @@
         if (!$("stack").children.length) pushCard(poster("Denoize FM", "#F3EBDD", "ON<br>AIR"));
       } else {
         var hours = cfg.schedule ? cfg.schedule.bulletin_every_hours : 4;
-        setStory({ kicker: "That was the " + ep.title + " bulletin", takeaway: "Until next time", summary: "A new bulletin arrives in about " + hours + " hours. Music until then." });
+        setStory({ kicker: "That was the " + ep.title + " bulletin", takeaway: "Until next time", summary: "A new bulletin arrives in about " + hours + " hours. Until then you can catch up on stories you missed." });
       }
     }
   }
@@ -242,7 +239,7 @@
     voice.currentTime = L[n].t;
     toast(dir < 0 ? "Back one sentence" : "Forward one sentence");
   }
-  function endEpisode() { loadIndex().then(function () { play(pickNext()); }); }
+  function endEpisode() { loadIndex().then(function () { var n = newest(); if (n) play(n); else enterBetween(); }); }
 
   var toastTimer;
   function toast(msg) { var el = $("toast"); el.textContent = msg; el.className = "toast show"; clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.className = "toast"; }, 1500); }
@@ -263,6 +260,7 @@
   document.addEventListener("keydown", function (e) {
     var k = e.key, c = e.keyCode;
     if (!started) { if (k === "Enter" || c === 13 || c === 179 || k === " ") { e.preventDefault(); $("tuneBtn").click(); } return; }
+    if (mode === "between") { betweenKey(e); return; }
     if (k === "MediaPlayPause" || c === 179 || k === " ") { e.preventDefault(); togglePlay(); return; }
     if (k === "MediaFastForward" || k === "MediaTrackNext" || c === 228) { jumpStory(1); return; }
     if (k === "MediaRewind" || k === "MediaTrackPrevious" || c === 227) { jumpStory(-1); return; }
@@ -288,20 +286,114 @@
   voice.addEventListener("ended", endEpisode);
   voice.addEventListener("error", function () { setTimeout(endEpisode, 4000); });
 
+  /* ---------- between bulletins ---------- */
+  function musicBetween() {
+    var saved = null; try { saved = localStorage.getItem("denoize.betweenMusic"); } catch (e) {}
+    if (saved) return saved === "on";
+    return !(cfg.music && cfg.music.between === false);
+  }
+  function drawMusicBtn() {
+    var on = musicBetween(), b = $("musicBtn");
+    b.className = "musicbtn" + (on ? " on" : ""); b.lastChild.textContent = on ? "Music on" : "Music off";
+    if (mode === "between") music.setMuted(!on);
+  }
+  $("musicBtn").onclick = function () {
+    try { localStorage.setItem("denoize.betweenMusic", musicBetween() ? "off" : "on"); } catch (e) {}
+    drawMusicBtn(); toast(musicBetween() ? "Music on between bulletins" : "Music off between bulletins");
+  };
+
+  function setNextAt() {
+    if (!index.length) return;
+    var hours = cfg.schedule ? cfg.schedule.bulletin_every_hours : 4, q = cfg.schedule ? cfg.schedule.quiet_hours : null;
+    var next = new Date(new Date(index[0].created).getTime() + hours * 3600000);
+    next.setMinutes(0, 0, 0); next = new Date(next.getTime() + 3600000 + 17 * 60000); // hourly check at :07, ~10 min to make
+    if (q && q.from && q.until) {
+      var hm = function (d) { return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
+      var t = hm(next), quiet = q.from > q.until ? (t >= q.from || t < q.until) : (t >= q.from && t < q.until);
+      if (quiet) { var u = q.until.split(":"); if (t >= q.from) next.setDate(next.getDate() + 1); next.setHours(+u[0], +u[1] + 17, 0, 0); }
+    }
+    var txt = next.getTime() < Date.now() + 5 * 60000 ? "Next bulletin any minute now"
+            : "Next bulletin around " + next.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    $("nextAt").textContent = txt;
+  }
+
+  function storyCard(e, st, n) {
+    var s = e.segments[st.segment] || { color: "#F3EBDD", title: "" };
+    var b = document.createElement("button"); b.className = "scard"; b.style.setProperty("--c", s.color);
+    var pic = document.createElement("div"); pic.className = "pic";
+    if (st.picture && st.picture.kind === "image") { var im = new Image(); im.alt = ""; im.loading = "lazy"; im.src = st.picture.url; pic.appendChild(im); }
+    else if (st.picture) { var v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.src = st.picture.url + "#t=0.5"; pic.appendChild(v);
+      b.addEventListener("focus", function () { v.play().catch(function () {}); }); b.addEventListener("blur", function () { v.pause(); }); }
+    else pic.appendChild(poster(st.takeaway, s.color));
+    var txt = document.createElement("div"); txt.className = "txt";
+    var sg = document.createElement("div"); sg.className = "seg"; sg.appendChild(document.createElement("i")); sg.appendChild(document.createTextNode(s.title));
+    var t = document.createElement("b"); t.textContent = st.takeaway;
+    var p = document.createElement("p"); p.textContent = st.summary;
+    txt.appendChild(sg); txt.appendChild(t); txt.appendChild(p);
+    b.appendChild(pic); b.appendChild(txt);
+    b.onclick = function () { play({ id: e.id }, Math.max(0, st.start - 0.3)); };
+    return b;
+  }
+
+  function enterBetween() {
+    mode = "between"; ep = null;
+    document.body.classList.remove("playing");
+    showBumper(-1); $("paused").className = "paused"; $("controls").className = "controls";
+    $("between").className = "between show";
+    drawMusicBtn(); setNextAt();
+    var rows = $("rows"); rows.innerHTML = "";
+    Promise.all(index.slice(0, 3).map(function (x) { return loadEpisode(x.id).catch(function () { return null; }); })).then(function (eps) {
+      eps.forEach(function (e) {
+        if (!e) return;
+        var row = document.createElement("section"); row.className = "row";
+        var h = document.createElement("h2"); h.className = "display"; h.textContent = e.title + " bulletin";
+        var sp = document.createElement("span"); sp.textContent = e.stories.length + " stories, " + Math.round(e.duration / 60) + " minutes"; h.appendChild(sp);
+        var tr = document.createElement("div"); tr.className = "track";
+        e.stories.forEach(function (st, n) { tr.appendChild(storyCard(e, st, n)); });
+        row.appendChild(h); row.appendChild(tr); rows.appendChild(row);
+      });
+      var first = rows.querySelector(".scard"); (first || $("musicBtn")).focus();
+    });
+  }
+  function leaveBetween() { if (mode !== "between") return; mode = "playing"; $("between").className = "between"; music.setMuted(false); }
+
+  function betweenKey(e) {
+    var k = e.key, c = e.keyCode;
+    if (k === "MediaPlayPause" || c === 179 || k === " ") { e.preventDefault(); $("musicBtn").click(); return; }
+    var tracks = Array.prototype.slice.call(document.querySelectorAll("#rows .track"));
+    var grid = [[$("musicBtn")]].concat(tracks.map(function (t) { return Array.prototype.slice.call(t.children); }));
+    var r = 0, col = 0;
+    grid.forEach(function (row, i) { var j = row.indexOf(document.activeElement); if (j >= 0) { r = i; col = j; } });
+    var nr = r, nc = col;
+    if (k === "ArrowRight") nc = col + 1; else if (k === "ArrowLeft") nc = col - 1;
+    else if (k === "ArrowDown") nr = r + 1; else if (k === "ArrowUp") nr = r - 1; else return;
+    e.preventDefault();
+    if (nr < 0 || nr >= grid.length) return;
+    nc = Math.max(0, Math.min(grid[nr].length - 1, nr !== r ? Math.min(col, grid[nr].length - 1) : nc));
+    var el = grid[nr][nc]; el.focus();
+    if (el.classList.contains("scard")) el.scrollIntoView({ block: "nearest", inline: "center" });
+    if (nr !== r && nr > 0) { var row = el.closest(".row"); if (row) row.scrollIntoView({ block: "nearest" }); }
+  }
+
   /* ---------- start ---------- */
-  function tick() { $("clock").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+  function tick() { var t = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); $("clock").textContent = t; $("clock2").textContent = t; }
   setInterval(tick, 10000); tick();
 
   $("tuneBtn").onclick = function () {
     started = true; $("tune").className = "tune hidden";
     music.init(); music.apply(cfg.music); music.resume();
-    play(pickNext());
+    var n = newest() || index[0]; play(n);
   };
 
   // keep up to date: new bulletins, and settings changed in the Studio
   setInterval(function () {
-    loadConfig(); loadIndex().then(function () { if (started && !ep) play(pickNext()); });
-  }, 120000);
+    loadConfig(); loadIndex().then(function () {
+      if (!started) return;
+      if (mode === "between" && newest()) play(newest());          // a new bulletin is ready
+      else if (mode === "between") setNextAt();
+      else if (!ep && index.length) play(index[0]);
+    });
+  }, 60000);
 
   loadConfig().then(loadIndex).then(function () {
     $("tuneBtn").focus();

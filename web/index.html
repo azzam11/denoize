@@ -125,6 +125,35 @@
   .tune .logo { font-size: 12rem; }
   .tune p { margin: 0; color: var(--soft); font-size: 2.6rem; text-align: center; max-width: 90rem; line-height: 1.4; }
   .tune button { font-size: 3.2rem; padding: 2rem 5rem; border-color: var(--ink); }
+  /* between bulletins: catch-up cards */
+  .between { position: fixed; inset: 0; z-index: 3; background: var(--bg); display: none; }
+  .between.show { display: block; }
+  .between .in { position: absolute; left: 50%; top: 50%; width: 192rem; height: 108rem; transform: translate(-50%, -50%);
+    padding: 6rem 0 5rem; display: flex; flex-direction: column; gap: 4rem; }
+  .between header, .between .lead { padding: 0 9.6rem; }
+  .lead { display: flex; align-items: flex-end; justify-content: space-between; gap: 4rem; }
+  .lead h1 { margin: 0; font-size: 8.4rem; line-height: 1; }
+  .lead p { margin: 1.6rem 0 0; font-size: 2.6rem; color: var(--soft); }
+  .musicbtn { display: flex; align-items: center; gap: 1.2rem; font-size: 2.2rem; white-space: nowrap; }
+  .musicbtn i { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--mute); }
+  .musicbtn.on i { background: #8FD19E; }
+  .rows { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 3.6rem; }
+  .row h2 { margin: 0 0 1.6rem; padding: 0 9.6rem; font-size: 3.2rem; }
+  .row h2 span { color: var(--mute); font-family: Inter, sans-serif; font-stretch: 100%; font-weight: 400; font-size: 2.2rem; margin-left: 1.6rem; }
+  .track { display: flex; gap: 2.4rem; padding: 1rem 9.6rem; overflow: hidden; scroll-behavior: smooth; }
+  .scard { flex: none; width: 40rem; padding: 0; text-align: left; border-radius: 2.2rem; background: var(--panel); overflow: hidden;
+    display: flex; flex-direction: column; border: .4rem solid transparent; color: var(--ink); }
+  .scard:focus { border-color: var(--c, var(--ink)); background: #2A221C; transform: translateY(-.6rem); }
+  .scard .pic { position: relative; height: 22.5rem; background: var(--c); overflow: hidden; }
+  .scard .pic img, .scard .pic video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .scard .pic .poster .words { font-size: 5rem; }
+  .scard .pic .poster .sticker { width: 6rem; height: 6rem; font-size: 1.2rem; right: 1.2rem; bottom: 1.2rem; }
+  .scard .txt { padding: 1.8rem 2rem 2.2rem; display: flex; flex-direction: column; gap: .8rem; }
+  .scard .seg { display: flex; align-items: center; gap: .8rem; font-size: 1.6rem; color: var(--c); font-weight: 600; }
+  .scard .seg i { width: .9rem; height: .9rem; border-radius: 50%; background: var(--c); }
+  .scard b { font-family: Archivo, sans-serif; font-stretch: 72%; font-weight: 700; font-size: 3.2rem; line-height: 1.05; }
+  .scard p { margin: 0; font-size: 1.9rem; line-height: 1.4; color: var(--soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .between .help { padding: 0 9.6rem; color: var(--mute); font-size: 1.9rem; }
   .hidden { display: none !important; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -169,6 +198,23 @@
       <p id="qText"></p>
     </div>
   </section>
+</div></div>
+
+<div class="between" id="between"><div class="in">
+  <header>
+    <div class="logo anton">DENOIZE FM</div>
+    <div class="onair"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>Between bulletins</span></div>
+    <div class="clock" id="clock2"></div>
+  </header>
+  <div class="lead">
+    <div>
+      <h1 class="display" id="nextAt">Next bulletin soon</h1>
+      <p>Catch up on stories you missed, or just leave it on.</p>
+    </div>
+    <button class="musicbtn" id="musicBtn"><i></i><span>Music on</span></button>
+  </div>
+  <div class="rows" id="rows"></div>
+  <div class="help">Choose a story to hear that bulletin from there. The new bulletin starts by itself when it's ready.</div>
 </div></div>
 
 <nav class="controls" id="controls" aria-label="Player controls">
