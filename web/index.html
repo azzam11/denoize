@@ -3,68 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Denoize FM · station check</title>
+<title>Denoize FM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
-  body { margin: 0; background: #12100E; color: #F3EBDD; font: 16px/1.5 system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
-  h1 { font-size: 34px; margin: 0 0 4px; }
-  .muted { color: #B9B2A6; }
-  .status { margin: 16px 0 28px; padding: 14px 16px; border-radius: 14px; background: #1E1915; }
-  .status.error { color: #F0A090; }
-  article { margin: 0 0 36px; }
-  audio { width: 100%; margin: 10px 0 14px; }
-  .story { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid #2E2822; }
-  .story img, .story video { width: 120px; height: 75px; object-fit: cover; border-radius: 10px; background: #2A221C; flex: none; }
-  .story .none { width: 120px; height: 75px; border-radius: 10px; flex: none; }
-  .story b { display: block; }
-  .story a { color: #F3EBDD; }
-  .tag { font-style: italic; color: #B9B2A6; font-size: 14px; }
+  /* 1rem = 10px on a 1920x1080 TV. Everything scales with the screen. */
+  html { font-size: min(calc(100vw / 192), calc(100vh / 108)); }
+  :root { --ink: #F3EBDD; --soft: #B9B2A6; --mute: #9A9286; --bg: #12100E; --panel: #1E1915; --seg: #F3EBDD; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; font-family: Inter, system-ui, sans-serif; }
+  .display { font-family: Archivo, "Arial Narrow", sans-serif; font-stretch: 72%; font-weight: 700; }
+  .anton { font-family: Anton, Impact, sans-serif; font-weight: 400; }
+
+  .screen { position: absolute; left: 50%; top: 50%; width: 192rem; height: 108rem; transform: translate(-50%, -50%);
+    padding: 6rem 9.6rem 5.2rem; display: flex; flex-direction: column; gap: 3.6rem; }
+  .glow { position: absolute; width: 90rem; height: 90rem; right: -20rem; top: 12rem; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, var(--seg) 0%, transparent 65%); opacity: .14; transition: background 1.2s; }
+
+  header { display: flex; align-items: center; gap: 3.6rem; position: relative; }
+  .logo { font-size: 4.4rem; line-height: 1; white-space: nowrap; }
+  .onair { display: flex; align-items: center; gap: 1rem; padding: .6rem 1.4rem; border-radius: 99rem; background: var(--ink); color: var(--bg);
+    font-size: 1.5rem; font-weight: 600; white-space: nowrap; }
+  .bars { display: flex; align-items: flex-end; gap: .3rem; height: 1.6rem; }
+  .bars i { width: .4rem; height: 1.6rem; background: var(--bg); transform-origin: bottom; transform: scaleY(.3); }
+  .playing .bars i { animation: eq .9s ease-in-out infinite; }
+  .playing .bars i:nth-child(2) { animation-delay: -.3s; } .playing .bars i:nth-child(3) { animation-delay: -.6s; }
+  @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+  .tabs { display: flex; gap: 1rem; font-size: 1.9rem; overflow: hidden; }
+  .tab { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.8rem; border-radius: 99rem; color: var(--mute); white-space: nowrap; transition: background .6s, color .6s; }
+  .tab i { width: 1rem; height: 1rem; border-radius: 50%; }
+  .tab.on { color: var(--bg); font-weight: 600; }
+  .tab.on i { background: var(--bg) !important; }
+  .clock { margin-left: auto; font-size: 2.4rem; color: var(--soft); white-space: nowrap; }
+
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 82rem; gap: 8rem; align-items: center; }
+  .story { display: flex; flex-direction: column; gap: 2.8rem; transition: opacity .5s, transform .5s; }
+  .story.out { opacity: 0; transform: translateY(1.2rem); }
+  .kicker { display: flex; align-items: baseline; gap: 2.8rem; font-size: 2.2rem; font-weight: 500; color: var(--seg); }
+  .note { display: flex; align-items: center; gap: .8rem; color: var(--soft); font-style: italic; font-weight: 400; }
+  .note svg { width: 1.8rem; height: 1.8rem; flex: none; }
+  .takeaway { margin: 0; font-size: 10.4rem; line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
+  .takeaway.long { font-size: 8.4rem; }
+  .summary { margin: 0; font-size: 3rem; line-height: 1.45; color: var(--soft); max-width: 82rem; }
+
+  .stack { position: relative; height: 60rem; }
+  .card { position: absolute; left: 0; top: 7rem; width: 82rem; height: 51.2rem; border-radius: 2.4rem; overflow: hidden;
+    background: var(--panel); box-shadow: 0 3rem 8rem rgba(0,0,0,.45); transition: transform 1s ease, opacity 1s ease; }
+  .card img, .card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card img.zoom { animation: zoom 24s ease-in-out infinite alternate; }
+  @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.08) translate(-1%, -1%); } }
+  .card.back1 { transform: translate(3rem, -3rem) rotate(3deg); opacity: .5; }
+  .card.back2 { transform: translate(6rem, -5rem) rotate(-4deg); opacity: .3; }
+  .card.gone { transform: translate(8rem, -7rem) rotate(-6deg); opacity: 0; }
+  .card.enter { transform: translateY(4rem) scale(.96); opacity: 0; }
+  .credit { position: absolute; left: 2.2rem; top: 2rem; padding: .8rem 1.6rem; border-radius: 99rem; background: rgba(18,16,14,.8);
+    color: var(--ink); font-size: 1.7rem; font-weight: 500; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .poster { position: absolute; inset: 0; color: var(--bg); text-transform: uppercase; overflow: hidden; }
+  .poster .words { position: absolute; left: -1rem; top: .4rem; font-size: 10.4rem; line-height: .9; white-space: nowrap; }
+  .poster .faint { opacity: .2; }
+  .sticker { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%;
+    background: var(--bg); color: var(--ink); text-align: center; line-height: 1; transform: rotate(-12deg); }
+  .poster .sticker { right: 2.4rem; bottom: 2.2rem; width: 11rem; height: 11rem; font-size: 2.2rem; }
+
+  footer { display: flex; flex-direction: column; gap: 2rem; }
+  .subtitle { margin: 0; min-height: 3.7rem; font-size: 2.6rem; line-height: 1.4; color: var(--mute); max-width: 150rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .subtitle b { color: #E2DACD; font-weight: 400; }
+  .progress { display: flex; gap: .8rem; }
+  .progress div { height: .6rem; border-radius: .3rem; background: #2E2822; overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 0; }
+
+  /* segment bumper */
+  .bumper { position: fixed; inset: 0; z-index: 4; overflow: hidden; background: var(--seg); color: var(--bg);
+    opacity: 0; pointer-events: none; transition: opacity .5s; }
+  .bumper.show { opacity: 1; }
+  .bumper .in { position: absolute; left: 50%; top: 50%; width: 192rem; height: 108rem; transform: translate(-50%, -50%); }
+  .bumper .ghost { position: absolute; left: 9.6rem; top: -9rem; font-size: 28rem; line-height: .86; text-transform: uppercase; white-space: nowrap; opacity: .14; }
+  .bumper h2 { position: absolute; left: 9.6rem; top: 23rem; margin: 0; font-size: 30rem; line-height: .84; text-transform: uppercase; }
+  .bumper .sticker { right: 12rem; top: 11rem; width: 23rem; height: 23rem; transform: rotate(-10deg); gap: .4rem; }
+  .bumper .sticker b { font-size: 5rem; font-weight: 400; } .bumper .sticker span { font-family: Inter, sans-serif; font-size: 2rem; font-weight: 600; }
+  .bumper .foot { position: absolute; left: 9.6rem; right: 9.6rem; bottom: 7.2rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 4rem; }
+  .bumper .next { display: flex; flex-direction: column; gap: 1rem; font-size: 2.4rem; font-weight: 600; }
+  .bumper .next span { font-size: 3.4rem; font-weight: 500; max-width: 90rem; line-height: 1.3; }
+  .bumper .num { font-size: 16rem; line-height: .85; }
+
+  /* paused */
+  .paused { position: fixed; inset: 0; z-index: 5; background: rgba(18,16,14,.9); display: none; }
+  .paused.show { display: block; }
+  .paused .in { position: absolute; left: 50%; top: 50%; width: 192rem; height: 108rem; transform: translate(-50%, -50%); }
+  .pill { position: absolute; left: 50%; top: 6.4rem; transform: translateX(-50%); display: flex; align-items: center; gap: 1.4rem;
+    padding: 1.2rem 2.4rem; border-radius: 99rem; background: var(--ink); color: var(--bg); font-size: 2.2rem; font-weight: 600; }
+  .qrcard { position: absolute; left: 50%; top: 17rem; transform: translateX(-50%); width: 98rem; padding: 4.4rem; border-radius: 3.2rem;
+    background: var(--ink); color: var(--bg); display: flex; gap: 4.4rem; align-items: center; }
+  .qr { position: relative; width: 30rem; height: 30rem; flex: none; }
+  .qr .c { position: absolute; width: 4rem; height: 4rem; border: .5rem solid var(--bg); }
+  .qr .tl { left: 0; top: 0; border-right: 0; border-bottom: 0; } .qr .tr { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+  .qr .bl { left: 0; bottom: 0; border-right: 0; border-top: 0; } .qr .br { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+  .qr .code { position: absolute; inset: 2.6rem; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; text-align: center; }
+  .qr .code img { width: 100%; height: 100%; image-rendering: pixelated; }
+  .qrcard .meta { display: flex; flex-direction: column; gap: 1.6rem; }
+  .qrcard .seg { display: flex; align-items: center; gap: 1rem; font-size: 1.8rem; font-weight: 600; }
+  .qrcard .seg i { width: 1.2rem; height: 1.2rem; border-radius: 50%; }
+  .qrcard h2 { margin: 0; font-size: 5.6rem; line-height: 1.02; }
+  .qrcard p { margin: 0; font-size: 2.2rem; line-height: 1.45; color: #4A443C; }
+
+  /* remote controls */
+  .controls { position: fixed; left: 50%; bottom: 7.2rem; z-index: 6; transform: translate(-50%, 2rem); opacity: 0; pointer-events: none;
+    display: flex; align-items: center; gap: 1.4rem; padding: 1.4rem; border-radius: 99rem; background: #2A221C; font-size: 2.2rem;
+    white-space: nowrap; transition: opacity .3s, transform .3s; }
+  .controls.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .controls .hint { padding: 0 1.8rem 0 .6rem; color: var(--mute); font-size: 1.9rem; }
+  button { font: inherit; color: var(--ink); background: rgba(255,255,255,.06); border: .3rem solid transparent; border-radius: 99rem;
+    padding: 1.4rem 2.6rem; cursor: pointer; outline: none; }
+  button:focus { border-color: var(--seg); background: rgba(255,255,255,.12); }
+  button.primary { background: var(--ink); color: var(--bg); font-weight: 600; }
+
+  .toast { position: fixed; left: 50%; top: 4rem; z-index: 7; transform: translateX(-50%); padding: 1rem 2rem; border-radius: 99rem;
+    background: #2A221C; font-size: 2rem; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .tune { position: fixed; inset: 0; z-index: 8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3rem; background: var(--bg); }
+  .tune .logo { font-size: 12rem; }
+  .tune p { margin: 0; color: var(--soft); font-size: 2.6rem; text-align: center; max-width: 90rem; line-height: 1.4; }
+  .tune button { font-size: 3.2rem; padding: 2rem 5rem; border-color: var(--ink); }
+  .hidden { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Denoize FM</h1>
-  <p class="muted">Station check. The real TV player arrives in stage 2. This page shows what the station has made so far.</p>
-  <div class="status" id="status">Loading…</div>
-  <div id="episodes"></div>
-</main>
-<script>
-function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; }
-function get(u) { return fetch(u + "?t=" + Date.now()).then(function (r) { if (!r.ok) throw r; return r.json(); }); }
+<div class="screen" id="screen">
+  <div class="glow" aria-hidden="true"></div>
+  <header>
+    <div class="logo anton">DENOIZE FM</div>
+    <div class="onair" aria-live="polite"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="onairText">On air</span></div>
+    <nav class="tabs" id="tabs" aria-label="Segments"></nav>
+    <div class="clock" id="clock"></div>
+  </header>
+  <main>
+    <section class="story" id="story" aria-live="polite">
+      <div class="kicker" id="kicker"></div>
+      <h1 class="takeaway display" id="takeaway">Tuning in</h1>
+      <p class="summary" id="summary"></p>
+    </section>
+    <section class="stack" id="stack" aria-hidden="true"></section>
+  </main>
+  <footer>
+    <p class="subtitle" id="subtitle"></p>
+    <div class="progress" id="progress"></div>
+  </footer>
+</div>
 
-get("status.json").then(function (s) {
-  var box = document.getElementById("status");
-  box.textContent = s.message + " (" + new Date(s.updated).toLocaleString() + ")";
-  if (s.state === "error") box.className = "status error";
-}).catch(function () { document.getElementById("status").textContent = "No bulletin yet. Run the Station workflow once to make the first one."; });
+<div class="bumper" id="bumper" aria-hidden="true"><div class="in">
+  <div class="ghost anton" id="bGhost"></div>
+  <h2 class="anton" id="bName"></h2>
+  <div class="sticker anton"><b>DENOIZE</b><span>FM, on air</span></div>
+  <div class="foot"><div class="next"><div>Up next</div><span id="bFocus"></span></div><div class="num anton" id="bNum"></div></div>
+</div></div>
 
-get("index.json").then(function (index) {
-  return Promise.all(index.map(function (e) { return get("episodes/" + e.id + "/episode.json"); }));
-}).then(function (eps) {
-  var root = document.getElementById("episodes");
-  eps.forEach(function (ep) {
-    var a = el("article");
-    a.appendChild(el("h2", {}, ep.title + " bulletin"));
-    a.appendChild(el("div", { class: "muted" }, ep.stories.length + " stories, " + Math.round(ep.duration / 60) + " minutes"));
-    var au = el("audio", { controls: "", preload: "none", src: ep.audio }); a.appendChild(au);
-    ep.stories.forEach(function (st) {
-      var row = el("div", { class: "story" }), seg = ep.segments[st.segment] || {};
-      if (st.picture && st.picture.kind === "video") row.appendChild(el("video", { src: st.picture.url, muted: "", autoplay: "", loop: "", playsinline: "" }));
-      else if (st.picture) row.appendChild(el("img", { src: st.picture.url, alt: "" }));
-      else { var n = el("div", { class: "none" }); n.style.background = seg.color || "#2A221C"; row.appendChild(n); }
-      var t = el("div");
-      var b = el("b"); var link = el("a", { href: st.link, target: "_blank", rel: "noopener" }, st.takeaway); b.appendChild(link); t.appendChild(b);
-      t.appendChild(el("div", { class: "muted" }, (seg.title || "") + ". " + st.summary));
-      if (st.picture) t.appendChild(el("div", { class: "tag" }, st.picture.credit));
-      if (st.label === "follow_up") t.appendChild(el("div", { class: "tag" }, "Follow-up to an earlier story"));
-      if (st.label === "repeat") t.appendChild(el("div", { class: "tag" }, "Heard earlier"));
-      var jump = el("button", {}, "Play from here"); jump.onclick = function () { au.currentTime = st.start; au.play(); };
-      t.appendChild(jump);
-      row.appendChild(t); a.appendChild(row);
-    });
-    root.appendChild(a);
-  });
-}).catch(function () {});
-</script>
+<div class="paused" id="paused"><div class="in">
+  <div class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>Paused</div>
+  <section class="qrcard">
+    <div class="qr"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="code" id="qr"></div></div>
+    <div class="meta">
+      <div class="seg" id="qSeg"></div>
+      <h2 class="display">Scan for the show notes</h2>
+      <p id="qText"></p>
+    </div>
+  </section>
+</div></div>
+
+<nav class="controls" id="controls" aria-label="Player controls">
+  <button id="prevBtn">Previous story</button>
+  <button id="playBtn" class="primary">Pause</button>
+  <button id="nextBtn">Next story</button>
+  <span class="hint">Up and down move one sentence</span>
+</nav>
+<div class="toast" id="toast"></div>
+<div class="tune" id="tune">
+  <div class="logo anton">DENOIZE FM</div>
+  <p id="tuneText">Creative AI news, minus the noise.</p>
+  <button id="tuneBtn">Tune in</button>
+</div>
+<audio id="voice" preload="auto"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="music.js"></script>
+<script src="player.js"></script>
 </body>
 </html>

@@ -242,7 +242,10 @@ def write_script(cfg, sections, recent):
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing. Add it as a repository secret.")
     model = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
-    words = int(cfg["schedule"].get("minutes_per_bulletin", 10) * 140)
+    minutes = cfg["schedule"].get("minutes_per_bulletin", 10)
+    words = int(minutes * 140)
+    n_stories = sum(int(sec.get("stories", 3)) for sec in sections if sec["items"]) or 1
+    per_story = max(70, int(words * 0.9 / n_stories))
     now = datetime.now(ZoneInfo(cfg.get("timezone", "UTC")))
     part = "morning" if now.hour < 12 else "afternoon" if now.hour < 18 else "evening"
     material = []
@@ -256,9 +259,9 @@ def write_script(cfg, sections, recent):
 The listener works in AI creative design (Figma, ComfyUI, node-based pipelines) and listens in the background,
 so the tone is warm, unhurried and soothing, like late-night radio. It's {part}, {now:%A %d %B}.
 
-Write the next bulletin, about {words} words of speech in total, using ONLY the material below.
-- For each segment pick the most interesting stories (no more than the number given); skip weak or duplicate ones.
-- Tell each story in your own words in 3 to 5 short sentences, and say why it matters for creative people.
+Write the next bulletin, at least {words} words of speech in total (this matters: it fills about {minutes} minutes), using ONLY the material below.
+- For each segment use exactly the number of stories given when the material has enough good ones; skip weak or duplicate ones.
+- Tell each story in your own words in 6 to 8 sentences (about {per_story} words): what happened, how it works in plain words, and why it matters for creative people.
 - Plain spoken sentences only: no URLs, markdown, emoji or lists. Say model and repo names in a speakable way.
 - Begin each story with a gentle transition. Don't invent facts beyond the material.
 - If a segment has nothing worthwhile, leave it out.
