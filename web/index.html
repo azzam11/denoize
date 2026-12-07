@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denoize FM · station check</title>
+<style>
+  body { margin: 0; background: #12100E; color: #F3EBDD; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 34px; margin: 0 0 4px; }
+  .muted { color: #B9B2A6; }
+  .status { margin: 16px 0 28px; padding: 14px 16px; border-radius: 14px; background: #1E1915; }
+  .status.error { color: #F0A090; }
+  article { margin: 0 0 36px; }
+  audio { width: 100%; margin: 10px 0 14px; }
+  .story { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid #2E2822; }
+  .story img, .story video { width: 120px; height: 75px; object-fit: cover; border-radius: 10px; background: #2A221C; flex: none; }
+  .story .none { width: 120px; height: 75px; border-radius: 10px; flex: none; }
+  .story b { display: block; }
+  .story a { color: #F3EBDD; }
+  .tag { font-style: italic; color: #B9B2A6; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Denoize FM</h1>
+  <p class="muted">Station check. The real TV player arrives in stage 2. This page shows what the station has made so far.</p>
+  <div class="status" id="status">Loading…</div>
+  <div id="episodes"></div>
+</main>
+<script>
+function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; }
+function get(u) { return fetch(u + "?t=" + Date.now()).then(function (r) { if (!r.ok) throw r; return r.json(); }); }
+
+get("status.json").then(function (s) {
+  var box = document.getElementById("status");
+  box.textContent = s.message + " (" + new Date(s.updated).toLocaleString() + ")";
+  if (s.state === "error") box.className = "status error";
+}).catch(function () { document.getElementById("status").textContent = "No bulletin yet. Run the Station workflow once to make the first one."; });
+
+get("index.json").then(function (index) {
+  return Promise.all(index.map(function (e) { return get("episodes/" + e.id + "/episode.json"); }));
+}).then(function (eps) {
+  var root = document.getElementById("episodes");
+  eps.forEach(function (ep) {
+    var a = el("article");
+    a.appendChild(el("h2", {}, ep.title + " bulletin"));
+    a.appendChild(el("div", { class: "muted" }, ep.stories.length + " stories, " + Math.round(ep.duration / 60) + " minutes"));
+    var au = el("audio", { controls: "", preload: "none", src: ep.audio }); a.appendChild(au);
+    ep.stories.forEach(function (st) {
+      var row = el("div", { class: "story" }), seg = ep.segments[st.segment] || {};
+      if (st.picture && st.picture.kind === "video") row.appendChild(el("video", { src: st.picture.url, muted: "", autoplay: "", loop: "", playsinline: "" }));
+      else if (st.picture) row.appendChild(el("img", { src: st.picture.url, alt: "" }));
+      else { var n = el("div", { class: "none" }); n.style.background = seg.color || "#2A221C"; row.appendChild(n); }
+      var t = el("div");
+      var b = el("b"); var link = el("a", { href: st.link, target: "_blank", rel: "noopener" }, st.takeaway); b.appendChild(link); t.appendChild(b);
+      t.appendChild(el("div", { class: "muted" }, (seg.title || "") + ". " + st.summary));
+      if (st.picture) t.appendChild(el("div", { class: "tag" }, st.picture.credit));
+      if (st.label === "follow_up") t.appendChild(el("div", { class: "tag" }, "Follow-up to an earlier story"));
+      if (st.label === "repeat") t.appendChild(el("div", { class: "tag" }, "Heard earlier"));
+      var jump = el("button", {}, "Play from here"); jump.onclick = function () { au.currentTime = st.start; au.play(); };
+      t.appendChild(jump);
+      row.appendChild(t); a.appendChild(row);
+    });
+    root.appendChild(a);
+  });
+}).catch(function () {});
+</script>
+</body>
+</html>
