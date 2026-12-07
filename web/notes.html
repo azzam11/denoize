@@ -4,8 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Denoize FM show notes</title>
-<script>/* The full show notes page arrives in stage 3. Until then, open the station check page. */
-location.replace("check.html" + location.search + location.hash);</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+  :root { --tint: #EEF5FB; --line: #CFDCE6; --mute: #4A5560; --ink: #12100E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--tint); color: var(--ink); font: 15px/1.45 Inter, system-ui, sans-serif; transition: background .6s; }
+  a { color: var(--ink); }
+  .page { max-width: 640px; margin: 0 auto; padding-bottom: 48px; }
+  header { padding: 24px 20px 18px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1.5px solid var(--ink); }
+  .top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; }
+  h1 { margin: 0; font-family: Archivo, "Arial Narrow", sans-serif; font-stretch: 72%; font-weight: 700; font-size: 56px; line-height: .95; }
+  h2 { margin: 0; padding: 10px 20px; font-family: Archivo, "Arial Narrow", sans-serif; font-stretch: 72%; font-weight: 700; font-size: 24px; }
+  .story { display: flex; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+  .story.here { background: rgba(18,16,14,.07); }
+  .thumb { width: 104px; height: 66px; flex: none; border-radius: 12px; overflow: hidden; position: relative; }
+  .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb .p { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 6px; text-align: center;
+    font-family: Anton, Impact, sans-serif; font-size: 13px; line-height: 1; text-transform: uppercase; }
+  .txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .here-label { font-size: 12px; font-weight: 600; }
+  .take { font-weight: 600; font-size: 16px; line-height: 1.3; }
+  .sum { font-size: 14px; color: var(--mute); }
+  .note { font-size: 12px; font-style: italic; color: var(--mute); }
+  .src { font-size: 13px; font-weight: 600; }
+  .src a { overflow-wrap: anywhere; }
+  .credit { font-size: 12px; color: var(--mute); }
+  .more { padding: 22px 20px 0; display: flex; flex-direction: column; gap: 10px; }
+  .more h3 { margin: 0; font-size: 14px; }
+  .more a { display: block; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .foot { padding: 22px 20px 0; font-size: 13px; color: var(--mute); }
+  .empty { padding: 40px 20px; font-size: 16px; }
+</style>
 </head>
-<body><p><a href="check.html">Open the show notes</a></p></body>
+<body>
+<div class="page">
+  <header>
+    <div class="top"><span>Denoize FM show notes</span><span id="count"></span></div>
+    <h1 id="title">Loading</h1>
+  </header>
+  <main id="list"></main>
+  <section class="more" id="more"></section>
+  <p class="foot">Stories are written by the station from public sources. Each one links to the original.
+    <a href="./">Open the radio</a> or the <a href="studio.html">Studio</a>.</p>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function get(u) { return fetch(u + "?t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function tint(hex, amount) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, m = function (c) { return Math.round(c + (255 - c) * amount); };
+    return "rgb(" + m(r) + "," + m(g) + "," + m(b) + ")";
+  }
+  var params = new URLSearchParams(location.search), want = params.get("ep");
+  var here = /#story-(\d+)/.exec(location.hash); here = here ? +here[1] : -1;
+
+  get("index.json").then(function (index) {
+    if (!index.length) throw new Error("none");
+    var id = want && index.some(function (e) { return e.id === want; }) ? want : index[0].id;
+    drawMore(index, id);
+    return get("episodes/" + id + "/episode.json");
+  }).then(draw).catch(function () {
+    $("title").textContent = "No bulletin yet";
+    $("list").appendChild(el("p", "empty", "Show notes appear here after the first bulletin."));
+  });
+
+  function draw(ep) {
+    $("title").textContent = ep.title;
+    $("count").textContent = ep.stories.length + " stories";
+    document.title = ep.title + " show notes · Denoize FM";
+    var focus = ep.stories[here] || ep.stories[0], seg0 = focus ? ep.segments[focus.segment] : null;
+    if (seg0) { document.body.style.setProperty("--tint", tint(seg0.color, 0.82)); document.body.style.setProperty("--line", tint(seg0.color, 0.6)); }
+    var list = $("list");
+    ep.segments.forEach(function (s, si) {
+      var stories = ep.stories.map(function (st, n) { return [st, n]; }).filter(function (x) { return x[0].segment === si; });
+      if (!stories.length) return;
+      var h = el("h2", "", ("0" + (si + 1)).slice(-2) + " " + s.title); h.style.background = s.color; list.appendChild(h);
+      stories.forEach(function (x) {
+        var st = x[0], n = x[1];
+        var row = el("article", "story" + (n === here ? " here" : "")); row.id = "story-" + n;
+        var th = el("div", "thumb"); th.style.background = s.color;
+        if (st.picture && st.picture.kind === "image") { var im = new Image(); im.alt = ""; im.loading = "lazy"; im.src = st.picture.url; th.appendChild(im); }
+        else if (st.picture) { var v = document.createElement("video"); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.src = st.picture.url; th.appendChild(v); }
+        else th.appendChild(el("div", "p", st.takeaway));
+        row.appendChild(th);
+        var t = el("div", "txt");
+        if (n === here) t.appendChild(el("span", "here-label", "Playing on the TV when you scanned"));
+        t.appendChild(el("span", "take", st.takeaway));
+        if (st.summary) t.appendChild(el("span", "sum", st.summary));
+        if (st.label === "follow_up") t.appendChild(el("span", "note", "Follow-up to an earlier story"));
+        if (st.label === "repeat") t.appendChild(el("span", "note", "Heard earlier today"));
+        if (st.link) { var src = el("span", "src"); var a = el("a", "", "Read on " + (st.source || "the original site")); a.href = st.link; a.target = "_blank"; a.rel = "noopener"; src.appendChild(a); t.appendChild(src); }
+        if (st.picture && st.picture.credit) t.appendChild(el("span", "credit", st.picture.credit));
+        row.appendChild(t); list.appendChild(row);
+      });
+    });
+    if (here >= 0 && $("story-" + here)) setTimeout(function () { $("story-" + here).scrollIntoView({ behavior: "smooth" }); }, 300);
+  }
+
+  function drawMore(index, id) {
+    var others = index.filter(function (e) { return e.id !== id; });
+    if (!others.length) return;
+    var m = $("more"); m.appendChild(el("h3", "", "Other bulletins"));
+    others.forEach(function (e) { var a = el("a", "", e.title + ", " + e.stories + " stories"); a.href = "notes.html?ep=" + e.id; m.appendChild(a); });
+  }
+})();
+</script>
+</body>
 </html>

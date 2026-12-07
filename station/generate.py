@@ -203,8 +203,13 @@ SOURCES = {"rss": src_rss, "google_news": src_google_news, "github": src_github,
            "hf_models": src_hf_models, "hf_spaces": src_hf_spaces, "hf_papers": src_hf_papers}
 
 
+def feed_id(feed):
+    """The same id the Studio uses to show each feed's health."""
+    return f'{feed.get("kind")}:{feed.get("url") or feed.get("query") or ""}'
+
+
 def gather(cfg, seen):
-    sections = []
+    sections, report, now = [], {}, datetime.now(timezone.utc).isoformat(timespec="seconds")
     for sec in cfg["sections"]:
         if not sec.get("on", True):
             continue
@@ -217,8 +222,10 @@ def gather(cfg, seen):
                 continue
             try:
                 items = fn(feed)
+                report[feed_id(feed)] = {"items": len(items), "at": now}
             except Exception as e:
                 log(f"  skipped a feed in {sec['title']} ({feed.get('url') or feed.get('query') or feed['kind']}): {e}")
+                report[feed_id(feed)] = {"items": 0, "error": str(e)[:120], "at": now}
                 continue
             for it in items:
                 key = sha1((it["link"] or it["title"]).encode()).hexdigest()[:16]
@@ -232,6 +239,7 @@ def gather(cfg, seen):
             it["ref"] = f'{sec["id"]}.{n}'
         log(f"  {sec['title']}: {len(fresh)} new, {len(old)} heard before")
         sections.append({**sec, "items": picked})
+    save_json(DATA / "feeds.json", report)
     return sections
 
 
@@ -526,6 +534,31 @@ def record(cfg, plan, out_m4a):
     return pos / RATE, lines
 
 
+VOICES = ["af_bella", "af_heart", "bf_emma", "am_michael", "bm_george"]
+SAMPLE = ("Good evening, and welcome to Denoize FM. Here's a calm look at what's new in creative AI, "
+          "from fresh ComfyUI workflows to the models everyone is trying this week.")
+
+
+def voice_samples(cfg):
+    """Short previews for the Studio's voice picker, made once and kept."""
+    folder = DATA / "voices"
+    folder.mkdir(parents=True, exist_ok=True)
+    speed = float(cfg.get("voice", {}).get("speed", 0.92))
+    for v in VOICES:
+        out = folder / f"{v}.m4a"
+        if out.exists():
+            continue
+        try:
+            wav = folder / f"{v}.wav"
+            write_wav(wav, speak(SAMPLE, v, speed))
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-c:a", "aac", "-b:a", "64k",
+                            "-movflags", "+faststart", str(out)], check=True)
+            wav.unlink(missing_ok=True)
+            log(f"  voice sample ready: {v}")
+        except Exception as e:
+            log(f"  couldn't make a sample for {v}: {e}")
+
+
 # ------------------------------------------------------------------ bulletin
 
 def due(cfg, force):
@@ -623,6 +656,7 @@ def make_bulletin(force=False):
         for k in used:
             seen[k] = time.time()
         save_json(DATA / "seen.json", seen)
+        voice_samples(cfg)
         set_status("ready", f"{episode['title']} bulletin is ready: {len(stories)} stories, {round(duration / 60)} min")
         return True
     except Exception as e:

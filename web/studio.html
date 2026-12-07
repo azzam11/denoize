@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denoize Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root { --bg: #12100E; --panel: #1E1915; --panel2: #2A221C; --line: #2E2822; --ink: #F3EBDD; --soft: #B9B2A6; --mute: #9A9286;
+          --yellow: #F5C842; --purple: #A98BFF; --coral: #FF7A59; --blue: #5EB8FF; --ok: #8FD19E; --bad: #F0A090; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, system-ui, sans-serif; }
+  input, select, button, textarea { font: inherit; color: inherit; }
+  a { color: var(--ink); }
+  .d { font-family: Archivo, "Arial Narrow", sans-serif; font-stretch: 72%; font-weight: 700; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 24px 120px; display: flex; flex-direction: column; gap: 20px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .logo { font-family: Anton, Impact, sans-serif; font-size: 30px; line-height: 1; }
+  .logo span { color: var(--mute); }
+  .tagline { color: var(--mute); font-size: 14px; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+  nav a { padding: 8px 15px; border-radius: 999px; color: var(--soft); text-decoration: none; }
+  nav a[aria-current="page"] { background: var(--ink); color: var(--bg); font-weight: 600; }
+  .btn { padding: 10px 18px; border-radius: 999px; border: 1.5px solid #3A332C; background: none; cursor: pointer; }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+  .btn.small { padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn:focus-visible, nav a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .panel { padding: 22px; border-radius: 22px; background: var(--panel); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  h2 { margin: 0; font-size: 28px; line-height: 1.05; }
+  .muted { color: var(--mute); } .small { font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+  .grow { flex: 1 1 320px; min-width: 0; }
+  label.field { display: flex; flex-direction: column; gap: 6px; color: var(--soft); font-size: 13px; }
+  input[type=text], input[type=password], select, textarea { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #3A332C; background: var(--bg); width: 100%; }
+  textarea { resize: vertical; min-height: 64px; }
+  .check { display: flex; align-items: center; gap: 10px; color: #D8D1C5; }
+  input[type=checkbox], input[type=radio] { width: 18px; height: 18px; accent-color: var(--yellow); }
+  input[type=range] { width: 100%; accent-color: var(--yellow); }
+
+  /* overview bento */
+  .onair { flex: 2 1 460px; min-height: 230px; padding: 26px; border-radius: 24px; background: var(--yellow); color: var(--bg); display: flex; flex-direction: column; gap: 12px; }
+  .onair h2 { font-size: 58px; line-height: .95; }
+  .onair .bar { margin-top: auto; display: flex; gap: 6px; } .onair .bar i { height: 6px; border-radius: 3px; background: var(--bg); flex: 1; }
+  .flat { flex: 1 1 220px; min-width: 0; padding: 20px 6px 6px; border-top: 6px solid var(--c); display: flex; flex-direction: column; gap: 8px; }
+  .flat .big { font-size: 60px; line-height: .95; }
+  .list a.item, .list div.item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .status { padding: 12px 14px; border-radius: 14px; background: var(--panel2); color: var(--soft); }
+  .status.error { color: var(--bad); }
+
+  /* sections */
+  .sec { border-top: 1px solid var(--line); }
+  .sechead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 4px; }
+  .num { font-size: 26px; color: #6F695F; width: 34px; }
+  .dot { width: 20px; height: 20px; border-radius: 50%; flex: none; }
+  .sectitle { font-size: 19px; font-weight: 500; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  .pill { padding: 4px 11px; border-radius: 999px; border: 1.5px solid #3A332C; font-size: 13px; }
+  .pill.bad { border: 0; background: #3A1F1A; color: var(--bad); }
+  .pill.off { color: var(--mute); }
+  .editor { padding: 6px 4px 22px; display: none; flex-direction: column; gap: 14px; }
+  .sec.open .editor { display: flex; }
+  .sec.open { background: var(--panel); border-radius: 16px; padding: 0 14px; }
+  .feed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .feed .name { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+  .health { font-size: 13px; } .health.ok { color: var(--ok); } .health.bad { color: var(--bad); }
+  .swatches { display: flex; gap: 8px; } .swatches button { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+  .swatches button[aria-pressed="true"] { border-color: var(--ink); }
+
+  /* settings */
+  .voice { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; background: var(--panel2); }
+  .voice.on { outline: 2px solid var(--purple); background: #2E2540; }
+  .voice span { flex: 1; }
+  .moods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mood { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 16px; background: var(--panel2); cursor: pointer; }
+  .mood.on { background: var(--yellow); color: var(--bg); }
+  .mood b { font-family: Archivo, sans-serif; font-stretch: 72%; font-size: 21px; }
+  .mood input { position: absolute; opacity: 0; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+  /* connect + save bar */
+  .connect { border: 1.5px dashed #4A443C; }
+  .connect ol { margin: 0; padding-left: 20px; color: var(--soft); display: flex; flex-direction: column; gap: 6px; }
+  .savebar { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 24px; background: #1A1613; border-top: 1px solid var(--line);
+    display: none; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap; }
+  .savebar.show { display: flex; }
+  .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); padding: 10px 18px; border-radius: 999px; background: var(--panel2);
+    opacity: 0; transition: opacity .3s; pointer-events: none; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: 1; }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) { .onair h2 { font-size: 44px; } .flat .big { font-size: 46px; } .moods, .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">DENOIZE <span>STUDIO</span></div>
+    <div class="tagline">Creative AI news, minus the noise.</div>
+    <nav aria-label="Studio">
+      <a href="#overview" data-view="overview">Overview</a>
+      <a href="#sections" data-view="sections">Sections</a>
+      <a href="#settings" data-view="settings">Settings</a>
+      <a href="notes.html">Show notes</a>
+    </nav>
+    <button class="btn primary" id="makeNow">Make a bulletin now</button>
+  </header>
+
+  <section class="panel connect" id="connect" hidden>
+    <h2 class="d">Connect this browser to save changes</h2>
+    <p class="muted" style="margin:0">Anyone can look around the Studio. To save changes or make a bulletin, give this browser a GitHub access key for your station once. It stays in this browser only.</p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new access key page</a> and name it "Denoize Studio".</li>
+      <li>Under Repository access choose <b>Only select repositories</b> and pick <b id="repoName">your station</b>.</li>
+      <li>Under Permissions, Repository: set <b>Contents</b> to Read and write and <b>Actions</b> to Read and write.</li>
+      <li>Generate the key, copy it and paste it here.</li>
+    </ol>
+    <div class="row" style="align-items:flex-end">
+      <label class="field grow">Access key <input type="password" id="token" autocomplete="off" placeholder="github_pat_…"></label>
+      <button class="btn primary" id="connectBtn">Connect</button>
+    </div>
+  </section>
+
+  <!-- overview -->
+  <div id="v-overview" class="view" style="display:flex;flex-direction:column;gap:20px">
+    <div class="row">
+      <section class="onair">
+        <div class="small" style="font-weight:600">Latest bulletin</div>
+        <h2 class="d" id="ovTitle">No bulletin yet</h2>
+        <div id="ovMeta"></div>
+        <div class="bar" id="ovBar"></div>
+      </section>
+      <section class="flat" style="--c:var(--blue)">
+        <div class="small" style="font-weight:600">Next bulletin</div>
+        <div class="big d" id="ovNext">Soon</div>
+        <div class="muted small" id="ovEvery"></div>
+      </section>
+      <section class="flat" style="--c:var(--purple)">
+        <div class="small" style="font-weight:600">Voice</div>
+        <div class="big d" id="ovVoice">Bella</div>
+        <div class="muted small" id="ovMusic"></div>
+      </section>
+    </div>
+    <div class="status" id="ovStatus">Loading the station…</div>
+    <section class="panel list">
+      <h2 class="d">Recent bulletins</h2>
+      <div id="ovList"></div>
+    </section>
+  </div>
+
+  <!-- sections -->
+  <div id="v-sections" class="view" hidden>
+    <section class="panel">
+      <div class="row" style="align-items:center">
+        <h2 class="d">Sections</h2>
+        <span class="muted">Played top to bottom</span>
+        <button class="btn small" id="addSection" style="margin-left:auto">Add section</button>
+      </div>
+      <div id="secList"></div>
+    </section>
+  </div>
+
+  <!-- settings -->
+  <div id="v-settings" class="view" hidden>
+    <div class="row">
+      <section class="panel grow">
+        <div class="row" style="align-items:baseline;gap:10px"><h2 class="d">Voice</h2><span class="muted small">Applies from the next bulletin</span></div>
+        <div id="voices" style="display:flex;flex-direction:column;gap:8px"></div>
+        <label class="field">Speaking pace, from calmer to brisker <input type="range" id="pace" min="0.8" max="1.1" step="0.01"></label>
+      </section>
+      <section class="panel grow">
+        <div class="row" style="align-items:center;gap:10px"><h2 class="d">Music and mood</h2><span class="muted small">The TV picks this up within a couple of minutes</span>
+          <label class="check" style="margin-left:auto"><input type="checkbox" id="musicOn"> Music on</label></div>
+        <div class="moods" id="moods" role="radiogroup" aria-label="Mood"></div>
+        <label class="field">Music volume <input type="range" id="volume" min="0" max="1" step="0.05"></label>
+        <label class="check"><input type="checkbox" id="duck"> Lower the music while the voice is talking</label>
+        <label class="check"><input type="checkbox" id="between"> Keep music playing between bulletins</label>
+      </section>
+      <section class="panel grow">
+        <h2 class="d">On screen</h2>
+        <label class="check"><input type="checkbox" id="bumpers"> Segment bumpers between segments</label>
+        <label class="check"><input type="checkbox" id="subtitle"> Subtitle line with what's being said</label>
+        <div class="muted small" style="margin-top:6px">Pictures, tried in this order</div>
+        <label class="check"><input type="checkbox" id="picDemos"> Demos from model pages and repos</label>
+        <label class="check"><input type="checkbox" id="picArticle"> Article photos <span class="muted small">(they belong to the publishers; this site is public)</span></label>
+        <label class="check"><input type="checkbox" id="picOpen"> Openly licensed photos from Openverse, with credit</label>
+      </section>
+      <section class="panel grow">
+        <h2 class="d">Schedule</h2>
+        <div class="two">
+          <label class="field">New bulletin every <select id="every"></select></label>
+          <label class="field">Length <select id="length"></select></label>
+          <label class="field">Quiet hours from <select id="qFrom"></select></label>
+          <label class="field">until <select id="qUntil"></select></label>
+        </div>
+        <p class="muted small" style="margin:0">During quiet hours no new bulletins are made.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="savebar" id="savebar">
+  <span class="muted">Unsaved changes</span>
+  <button class="btn" id="discard">Discard</button>
+  <button class="btn primary" id="save">Save changes</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var COLORS = ["#F5C842", "#A98BFF", "#FF7A59", "#5EB8FF", "#8FD19E", "#F0A6B8"];
+  var VOICES = [["af_bella", "Bella", "Soft and warm, American"], ["af_heart", "Heart", "Bright and friendly, American"],
+                ["bf_emma", "Emma", "Calm, British"], ["am_michael", "Michael", "Deep and calm, American"], ["bm_george", "George", "Low, British"]];
+  var MOODS = [["calm-pad", "Calm pad", "Soft, slow chords"], ["lo-fi", "Lo-fi", "Dusty beats, gentle groove"],
+               ["ambient-piano", "Ambient piano", "Sparse notes, lots of space"], ["rain-keys", "Rain and keys", "Light rain under soft keys"]];
+  var cfg = null, saved = "", sha = null, feeds = {}, index = [], status = null, openSec = null;
+
+  // which repository this Studio belongs to: <owner>.github.io/<repo>/
+  var owner = location.hostname.split(".")[0], repo = location.pathname.split("/").filter(function (p) { return p && p.indexOf(".") < 0; })[0] || "denoize";
+  try { owner = localStorage.getItem("denoize.owner") || owner; repo = localStorage.getItem("denoize.repo") || repo; } catch (e) {}
+  $("repoName").textContent = repo;
+  function token() { try { return localStorage.getItem("denoize.token") || ""; } catch (e) { return ""; } }
+
+  function toast(msg, ms) { var t = $("toast"); t.textContent = msg; t.className = "toast show"; clearTimeout(t._h); t._h = setTimeout(function () { t.className = "toast"; }, ms || 3200); }
+  function get(u) { return fetch(u + "?t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function gh(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token() }, opts.headers || {});
+    return fetch("https://api.github.com/repos/" + owner + "/" + repo + path, opts).then(function (r) {
+      if (r.status === 204) return {};
+      return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || r.status); return j; });
+    });
+  }
+  function b64(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function unb64(s) { return decodeURIComponent(escape(atob(s.replace(/\n/g, "")))); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---------- load ---------- */
+  function loadConfig() {
+    if (token()) {
+      return gh("/contents/config/station.json").then(function (j) { sha = j.sha; return JSON.parse(unb64(j.content)); })
+        .catch(function () { return get("config.json"); });
+    }
+    return get("config.json");
+  }
+  function load() {
+    return Promise.all([loadConfig(), get("feeds.json").catch(function () { return {}; }),
+                        get("index.json").catch(function () { return []; }), get("status.json").catch(function () { return null; })])
+      .then(function (r) { cfg = r[0]; feeds = r[1]; index = r[2]; status = r[3]; saved = JSON.stringify(cfg); drawAll(); });
+  }
+
+  function dirty() { var d = JSON.stringify(cfg) !== saved; $("savebar").className = "savebar" + (d ? " show" : ""); return d; }
+  function changed() { dirty(); drawOverview(); }
+
+  /* ---------- overview ---------- */
+  function nextTime() {
+    if (!index.length) return "Soon";
+    var hrs = cfg.schedule.bulletin_every_hours, d = new Date(new Date(index[0].created).getTime() + hrs * 3600000);
+    d.setMinutes(0, 0, 0); d = new Date(d.getTime() + 3600000 + 17 * 60000);
+    if (d < new Date()) return "Any minute";
+    return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }
+  function drawOverview() {
+    var latest = index[0];
+    $("ovTitle").textContent = latest ? latest.title + " bulletin" : "No bulletin yet";
+    $("ovMeta").textContent = latest ? latest.stories + " stories, about " + Math.round(latest.duration / 60) + " minutes." : "Make one with the button above.";
+    var bar = $("ovBar"); bar.innerHTML = ""; cfg.sections.filter(function (s) { return s.on; }).forEach(function () { bar.appendChild(el("i")); });
+    $("ovNext").textContent = nextTime();
+    var q = cfg.schedule.quiet_hours || {};
+    $("ovEvery").textContent = "Every " + cfg.schedule.bulletin_every_hours + " hours" + (q.from ? ", quiet " + fmtHour(q.from) + " to " + fmtHour(q.until) + "." : ".");
+    var v = VOICES.filter(function (x) { return x[0] === cfg.voice.name; })[0];
+    $("ovVoice").textContent = v ? v[1] : cfg.voice.name;
+    var m = MOODS.filter(function (x) { return x[0] === cfg.music.mood; })[0];
+    $("ovMusic").textContent = cfg.music.on ? (m ? m[1] : cfg.music.mood) + " music at " + Math.round(cfg.music.volume * 100) + "%." : "Music is off.";
+    var st = $("ovStatus");
+    st.textContent = status ? status.message + ". Updated " + new Date(status.updated).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) + "." : "The station hasn't reported yet.";
+    st.className = "status" + (status && status.state === "error" ? " error" : "");
+    var list = $("ovList"); list.innerHTML = "";
+    if (!index.length) list.appendChild(el("p", "muted", "Bulletins will appear here."));
+    index.forEach(function (e) {
+      var a = el("a", "item"); a.href = "notes.html?ep=" + e.id;
+      var t = el("span", "", e.title); t.style.flex = "1";
+      t.appendChild(el("span", "muted", "  " + e.stories + " stories"));
+      a.appendChild(t); a.appendChild(el("span", "", "Show notes")); list.appendChild(a);
+    });
+  }
+  function fmtHour(hm) { if (!hm) return "off"; var p = hm.split(":"), d = new Date(); d.setHours(+p[0], +p[1]); return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+
+  /* ---------- sections ---------- */
+  var KIND = { google_news: "News search", rss: "RSS feed", github: "GitHub search", hf_models: "Hugging Face", hf_spaces: "Hugging Face", hf_papers: "Hugging Face" };
+  function feedName(f) {
+    if (f.kind === "rss") { try { var u = new URL(f.url); return u.hostname.replace(/^www\./, "") + u.pathname.replace(/\/(\.rss|feed\.xml|feed\/?)$/, "").replace(/\/$/, ""); } catch (e) { return f.url; } }
+    if (f.kind === "google_news") return "“" + f.query + "”";
+    if (f.kind === "github") return f.query;
+    return { hf_models: "Trending models", hf_spaces: "Trending Spaces", hf_papers: "Daily papers" }[f.kind] || f.kind;
+  }
+  function health(f) {
+    var h = feeds[f.kind + ":" + (f.url || f.query || "")];
+    if (!h) return ["Not checked yet", ""];
+    return h.error ? ["Failing: " + h.error, "bad"] : [h.items + " items at the last bulletin", "ok"];
+  }
+
+  function drawSections() {
+    var list = $("secList"); list.innerHTML = "";
+    cfg.sections.forEach(function (s, i) {
+      var box = el("div", "sec" + (openSec === s.id ? " open" : ""));
+      var head = el("div", "sechead");
+      head.appendChild(el("span", "num d", ("0" + (i + 1)).slice(-2)));
+      var dot = el("span", "dot"); dot.style.background = s.color; head.appendChild(dot);
+      head.appendChild(el("span", "sectitle", s.title));
+      var pills = el("span", "pills");
+      var bad = s.feeds.filter(function (f) { return f.on !== false && health(f)[1] === "bad"; }).length;
+      pills.appendChild(el("span", "pill", s.feeds.length + (s.feeds.length === 1 ? " feed" : " feeds")));
+      if (bad) pills.appendChild(el("span", "pill bad", bad + (bad === 1 ? " feed failing" : " feeds failing")));
+      pills.appendChild(el("span", "pill", s.stories + (s.stories === 1 ? " story" : " stories")));
+      var on = el("label", "check small"); var cb = el("input"); cb.type = "checkbox"; cb.checked = s.on !== false;
+      cb.onchange = function () { s.on = cb.checked; changed(); drawSections(); }; on.appendChild(cb); on.appendChild(document.createTextNode("On")); pills.appendChild(on);
+      var up = el("button", "btn small", "Up"); up.disabled = i === 0; up.onclick = function () { move(i, -1); };
+      var dn = el("button", "btn small", "Down"); dn.disabled = i === cfg.sections.length - 1; dn.onclick = function () { move(i, 1); };
+      var ed = el("button", "btn small", openSec === s.id ? "Close" : "Edit"); ed.onclick = function () { openSec = openSec === s.id ? null : s.id; drawSections(); };
+      up.setAttribute("aria-label", "Move " + s.title + " up"); dn.setAttribute("aria-label", "Move " + s.title + " down"); ed.setAttribute("aria-label", "Edit " + s.title);
+      pills.appendChild(up); pills.appendChild(dn); pills.appendChild(ed);
+      head.appendChild(pills); box.appendChild(head);
+      if (openSec === s.id) box.appendChild(editor(s, i));
+      list.appendChild(box);
+    });
+  }
+  function move(i, d) { var a = cfg.sections; var t = a[i]; a[i] = a[i + d]; a[i + d] = t; changed(); drawSections(); }
+
+  function editor(s, i) {
+    var ed = el("div", "editor");
+    var r1 = el("div", "row");
+    var nameF = el("label", "field grow", "Name"); var name = el("input"); name.type = "text"; name.value = s.title;
+    name.oninput = function () { s.title = name.value; changed(); }; name.onchange = drawSections; nameF.appendChild(name); r1.appendChild(nameF);
+    var nF = el("label", "field", "Stories per bulletin"); var n = el("select");
+    [1, 2, 3, 4, 5, 6].forEach(function (k) { var o = el("option", "", k); o.value = k; if (k === s.stories) o.selected = true; n.appendChild(o); });
+    n.onchange = function () { s.stories = +n.value; changed(); drawSections(); }; nF.appendChild(n); r1.appendChild(nF);
+    ed.appendChild(r1);
+    var fF = el("label", "field", "What should this section focus on? Gemini uses this to pick and tell the stories.");
+    var focus = el("textarea"); focus.value = s.focus || ""; focus.oninput = function () { s.focus = focus.value; changed(); }; fF.appendChild(focus); ed.appendChild(fF);
+    var sw = el("div", "row"); sw.style.alignItems = "center"; sw.appendChild(el("span", "muted small", "Colour"));
+    var sws = el("div", "swatches");
+    COLORS.forEach(function (c) { var b = el("button"); b.style.background = c; b.setAttribute("aria-label", "Colour " + c); b.setAttribute("aria-pressed", String(c === s.color));
+      b.onclick = function () { s.color = c; changed(); drawSections(); }; sws.appendChild(b); });
+    sw.appendChild(sws); ed.appendChild(sw);
+
+    ed.appendChild(el("div", "muted small", "Feeds"));
+    s.feeds.forEach(function (f, k) {
+      var row = el("div", "feed");
+      var nm = el("span", "name", feedName(f)); row.appendChild(nm);
+      row.appendChild(el("span", "pill", KIND[f.kind] || f.kind));
+      var h = health(f); row.appendChild(el("span", "health " + h[1], h[0]));
+      var lab = el("label", "check small"); var cb = el("input"); cb.type = "checkbox"; cb.checked = f.on !== false;
+      cb.onchange = function () { f.on = cb.checked; changed(); }; lab.appendChild(cb); lab.appendChild(document.createTextNode("On")); row.appendChild(lab);
+      var rm = el("button", "btn small", "Remove"); rm.setAttribute("aria-label", "Remove " + feedName(f));
+      rm.onclick = function () { s.feeds.splice(k, 1); changed(); drawSections(); }; row.appendChild(rm);
+      ed.appendChild(row);
+    });
+    var add = el("div", "row"); add.style.alignItems = "flex-end";
+    var aF = el("label", "field grow", "Add a feed: paste an RSS link, or type a topic to search the news");
+    var inp = el("input"); inp.type = "text"; inp.placeholder = "https://… or node-based workflows"; aF.appendChild(inp); add.appendChild(aF);
+    var kF = el("label", "field", "Type"); var kind = el("select");
+    [["auto", "Work it out"], ["google_news", "News search"], ["rss", "RSS feed"], ["github", "GitHub search"]].forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; kind.appendChild(op); });
+    kF.appendChild(kind); add.appendChild(kF);
+    var ab = el("button", "btn primary", "Add feed");
+    ab.onclick = function () {
+      var v = inp.value.trim(); if (!v) return;
+      var k = kind.value === "auto" ? (/^https?:\/\//.test(v) ? "rss" : /^topic:|\sOR\s/.test(v) ? "github" : "google_news") : kind.value;
+      var f = { kind: k, on: true }; if (k === "rss") f.url = v; else f.query = v;
+      s.feeds.push(f); changed(); drawSections(); toast("Feed added. Save to keep it.");
+    };
+    add.appendChild(ab); ed.appendChild(add);
+    var del = el("button", "btn small", "Remove this section"); del.style.alignSelf = "flex-start";
+    del.onclick = function () { if (confirmRemove(s)) { cfg.sections.splice(i, 1); openSec = null; changed(); drawSections(); } };
+    ed.appendChild(del);
+    return ed;
+  }
+  function confirmRemove(s) { return window.confirm("Remove the section “" + s.title + "” and its feeds? You can still discard before saving."); }
+  $("addSection").onclick = function () {
+    var id = "section" + Date.now().toString(36);
+    cfg.sections.push({ id: id, title: "New section", color: COLORS[cfg.sections.length % COLORS.length], on: true, stories: 3, focus: "", feeds: [] });
+    openSec = id; changed(); drawSections();
+  };
+
+  /* ---------- settings ---------- */
+  var sample = new Audio();
+  function drawSettings() {
+    var vb = $("voices"); vb.innerHTML = "";
+    VOICES.forEach(function (v) {
+      var lab = el("label", "voice" + (cfg.voice.name === v[0] ? " on" : ""));
+      var r = el("input"); r.type = "radio"; r.name = "voice"; r.checked = cfg.voice.name === v[0];
+      r.onchange = function () { cfg.voice.name = v[0]; changed(); drawSettings(); };
+      var t = el("span"); t.appendChild(el("b", "", v[1])); t.appendChild(el("span", "muted", "  " + v[2]));
+      var hear = el("button", "btn small", "Hear"); hear.setAttribute("aria-label", "Hear " + v[1]);
+      hear.onclick = function (e) {
+        e.preventDefault(); sample.src = "voices/" + v[0] + ".m4a";
+        sample.play().catch(function () { toast("Voice previews appear after the next bulletin is made."); });
+      };
+      lab.appendChild(r); lab.appendChild(t); lab.appendChild(hear); vb.appendChild(lab);
+    });
+    $("pace").value = cfg.voice.speed;
+    var mb = $("moods"); mb.innerHTML = "";
+    MOODS.forEach(function (m) {
+      var lab = el("label", "mood" + (cfg.music.mood === m[0] ? " on" : ""));
+      var r = el("input"); r.type = "radio"; r.name = "mood"; r.checked = cfg.music.mood === m[0];
+      r.onchange = function () { cfg.music.mood = m[0]; changed(); drawSettings(); };
+      lab.appendChild(r); lab.appendChild(el("b", "", m[1])); lab.appendChild(el("span", "small", m[2])); mb.appendChild(lab);
+    });
+    $("musicOn").checked = cfg.music.on !== false; $("volume").value = cfg.music.volume;
+    $("duck").checked = cfg.music.duck !== false; $("between").checked = cfg.music.between !== false;
+    var sc = cfg.screen, pics = sc.pictures;
+    $("bumpers").checked = sc.bumpers !== false; $("subtitle").checked = sc.subtitle !== false;
+    $("picDemos").checked = pics.demos !== false; $("picArticle").checked = !!pics.article_photos; $("picOpen").checked = pics.openverse !== false;
+    fill($("every"), [2, 3, 4, 6, 8, 12].map(function (h) { return [h, "Every " + h + " hours"]; }), cfg.schedule.bulletin_every_hours);
+    fill($("length"), [5, 8, 10, 15].map(function (m) { return [m, "About " + m + " minutes"]; }), cfg.schedule.minutes_per_bulletin);
+    var hours = [["", "No quiet hours"]]; for (var h = 0; h < 24; h++) { var hm = ("0" + h).slice(-2) + ":00"; hours.push([hm, fmtHour(hm)]); }
+    fill($("qFrom"), hours, (cfg.schedule.quiet_hours || {}).from || "");
+    fill($("qUntil"), hours.slice(1), (cfg.schedule.quiet_hours || {}).until || "07:00");
+  }
+  function fill(sel, opts, val) { sel.innerHTML = ""; opts.forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; if (String(o[0]) === String(val)) op.selected = true; sel.appendChild(op); }); }
+  function bind(id, fn) { $(id).addEventListener("change", function () { fn(this); changed(); }); }
+  bind("pace", function (e) { cfg.voice.speed = +e.value; });
+  bind("musicOn", function (e) { cfg.music.on = e.checked; });
+  bind("volume", function (e) { cfg.music.volume = +e.value; });
+  bind("duck", function (e) { cfg.music.duck = e.checked; });
+  bind("between", function (e) { cfg.music.between = e.checked; });
+  bind("bumpers", function (e) { cfg.screen.bumpers = e.checked; });
+  bind("subtitle", function (e) { cfg.screen.subtitle = e.checked; });
+  bind("picDemos", function (e) { cfg.screen.pictures.demos = e.checked; });
+  bind("picArticle", function (e) { cfg.screen.pictures.article_photos = e.checked; });
+  bind("picOpen", function (e) { cfg.screen.pictures.openverse = e.checked; });
+  bind("every", function (e) { cfg.schedule.bulletin_every_hours = +e.value; });
+  bind("length", function (e) { cfg.schedule.minutes_per_bulletin = +e.value; });
+  bind("qFrom", function (e) { if (e.value) cfg.schedule.quiet_hours = { from: e.value, until: $("qUntil").value }; else cfg.schedule.quiet_hours = {}; });
+  bind("qUntil", function (e) { if (cfg.schedule.quiet_hours && cfg.schedule.quiet_hours.from) cfg.schedule.quiet_hours.until = e.value; });
+
+  /* ---------- saving ---------- */
+  function needToken() { if (token()) return false; $("connect").hidden = false; $("connect").scrollIntoView({ behavior: "smooth" }); toast("Connect this browser first."); return true; }
+  $("save").onclick = function () {
+    if (needToken()) return;
+    var b = $("save"); b.disabled = true; b.textContent = "Saving";
+    gh("/contents/config/station.json").then(function (j) {
+      return gh("/contents/config/station.json", { method: "PUT", body: JSON.stringify({ message: "Studio: update station settings", sha: j.sha,
+        content: b64(JSON.stringify(cfg, null, 2) + "\n") }) });
+    }).then(function () {
+      saved = JSON.stringify(cfg); dirty(); toast("Saved. The TV and the next bulletin pick it up in about 2 minutes.", 5000);
+    }).catch(function (e) { toast("Couldn't save: " + e.message, 6000); })
+      .then(function () { b.disabled = false; b.textContent = "Save changes"; });
+  };
+  $("discard").onclick = function () { cfg = JSON.parse(saved); dirty(); drawAll(); };
+  $("makeNow").onclick = function () {
+    if (needToken()) return;
+    if (dirty()) { toast("Save your changes first, so the bulletin uses them."); return; }
+    gh("/actions/workflows/station.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { force: true } }) })
+      .then(function () { toast("Making a bulletin now. It takes about 10 minutes, then the TV plays it.", 6000); })
+      .catch(function (e) { toast("Couldn't start it: " + e.message, 6000); });
+  };
+  $("connectBtn").onclick = function () {
+    var t = $("token").value.trim(); if (!t) return;
+    try { localStorage.setItem("denoize.token", t); } catch (e) {}
+    gh("").then(function (r) {
+      if (!r.permissions || !r.permissions.push) throw new Error("this key can't change " + repo);
+      $("connect").hidden = true; $("token").value = ""; toast("Connected. You can save changes from this browser now.");
+      return load();
+    }).catch(function (e) { try { localStorage.removeItem("denoize.token"); } catch (x) {} toast("That key didn't work: " + e.message, 6000); });
+  };
+  window.addEventListener("beforeunload", function (e) { if (cfg && dirty()) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ---------- views ---------- */
+  function show() {
+    var v = (location.hash || "#overview").slice(1); if (!$("v-" + v)) v = "overview";
+    ["overview", "sections", "settings"].forEach(function (k) { $("v-" + k).hidden = k !== v; if (k === "overview") $("v-" + k).style.display = k === v ? "flex" : "none"; });
+    Array.prototype.forEach.call(document.querySelectorAll("nav a[data-view]"), function (a) { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  }
+  window.addEventListener("hashchange", show);
+  function drawAll() { drawOverview(); drawSections(); drawSettings(); dirty(); }
+  show();
+  if (!token()) $("connect").hidden = false;
+  load().catch(function () { $("ovStatus").textContent = "Couldn't load the station. Check that GitHub Pages is on."; });
+})();
+</script>
+</body>
+</html>

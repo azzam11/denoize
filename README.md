@@ -31,4 +31,4 @@ Article photos belong to their publishers. They're switched off by default becau
 
 ## Version
 
-Design v1.0 · stage 2: TV player. The station check page is at `check.html`.
+Design v1.1 · stage 3: TV player, Studio (`studio.html`) and show notes (`notes.html`). The station check page is at `check.html`.
