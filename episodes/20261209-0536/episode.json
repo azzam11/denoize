@@ -1,0 +1,653 @@
+{
+ "id": "20261209-0536",
+ "created": "2026-12-09T05:36:33+00:00",
+ "title": "Wednesday 9 AM",
+ "duration": 959.3,
+ "audio": "episodes/20261209-0536/voice.m4a",
+ "segments": [
+  {
+   "id": "headlines",
+   "title": "Headlines",
+   "color": "#F5C842",
+   "focus": "The biggest creative generative-AI news: image, video, 3D, audio and design tools.",
+   "start": 47.75
+  },
+  {
+   "id": "repos",
+   "title": "Trending Repos",
+   "color": "#FF7A59",
+   "focus": "Fast-rising new GitHub projects for creative AI.",
+   "start": 374.65
+  },
+  {
+   "id": "hf",
+   "title": "Hugging Face Picks",
+   "color": "#5EB8FF",
+   "focus": "Trending models and Spaces on Hugging Face, plus one interesting paper explained simply.",
+   "start": 636.9
+  }
+ ],
+ "stories": [
+  {
+   "segment": 0,
+   "headline": "Google takes aim at Photoshop with its new Nano Banana 3 image model",
+   "takeaway": "Google unveils Nano Banana three",
+   "summary": "Google introduces Nano Banana three with layer editing, SVG export, and eight-K output.",
+   "source": "the-decoder.com",
+   "link": "https://the-decoder.com/google-takes-aim-at-photoshop-with-its-new-nano-banana-3-image-model/",
+   "picture": {
+    "kind": "image",
+    "credit": "Photo: Phil Manker, CC BY 2.0",
+    "type": "openverse",
+    "url": "episodes/20261209-0536/pic0.jpg"
+   },
+   "label": null,
+   "start": 47.75
+  },
+  {
+   "segment": 0,
+   "headline": "Apple’s experimental AI model lets users interact with video as it is generated",
+   "takeaway": "Apple tests real-time interactive video AI",
+   "summary": "Apple explores an experimental video model allowing creators to interact with clips during generation.",
+   "source": "9to5Mac",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdU5TLU5DV1lqWDZIaWRCVWJINEZrTEdrbGY5cHpNaElsX3dWdFF4NEtPQ1dDZUR4Yi13Z093QnNtMUFSWU81SHRGRThGVDNMRGc0UkNjVEdSZDhua0V1TUxQdXRlblh4OFBCOVRmaGVIMkRQcEJuVmIxaU1rVjBRZnBsUjhJQmtZX0U0U3hCa3lwMTVIMV9lWFVoS0t2TUJPLWEyZWwtQW9xZlZtTDJj?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 124.92
+  },
+  {
+   "segment": 0,
+   "headline": "Canva launches Cora, an AI agent built to fix its stalled AI rollout",
+   "takeaway": "Canva launches Cora AI agent for workflows",
+   "summary": "Canva introduces an AI agent named Cora designed to revitalize and support its creative tool rollout.",
+   "source": "Startup Fortune",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQ3JSUEFRREp2UmdhUG43cVM4cXFGWEtCVWhjZmZLcGhJUExQdEFmNGxTQ1RNTmx5NTdPZXo0WVR5ZkJhYThrcDdENEVraGxjUjBiZ2Y4b1NmZnJWUXByN1p2cTkwaUZvVGJMWDJhRHNXNHUxZzlVNWR3bk5ROHAwdWhCUDZFaVdzc21KYS00ekNXXzZ1RlAtQnFQVQ?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 201.45
+  },
+  {
+   "segment": 0,
+   "headline": "Anthropic bans cryptanalysis with Claude as its own mathematician claims breakthroughs in number theory",
+   "takeaway": "Anthropic bans Claude cryptanalysis usage",
+   "summary": "Anthropic restricts Claude from cryptography analysis following security risks and research claims.",
+   "source": "the-decoder.com",
+   "link": "https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory/",
+   "picture": null,
+   "label": null,
+   "start": 281.23
+  },
+  {
+   "segment": 1,
+   "headline": "PedroMarinhoDev/ComfyUI-KandinskySR (86 stars)",
+   "takeaway": "Kandinsky super-resolution lands in ComfyUI",
+   "summary": "ComfyUI Kandinsky Super Resolution brings native video and image scaling directly into node graphs.",
+   "source": "GitHub",
+   "link": "https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261209-0536/pic4.jpg"
+   },
+   "label": null,
+   "start": 374.65
+  },
+  {
+   "segment": 1,
+   "headline": "hypervisor42/comfyui-hunyuan-video-workflow (89 stars)",
+   "takeaway": "Standalone Hunyuan video workflow arrives",
+   "summary": "A dedicated standalone build brings Hunyuan video workflows smoothly to sixty-four-bit Windows users.",
+   "source": "GitHub",
+   "link": "https://github.com/hypervisor42/comfyui-hunyuan-video-workflow",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261209-0536/pic5.jpg"
+   },
+   "label": null,
+   "start": 466.62
+  },
+  {
+   "segment": 1,
+   "headline": "Sleiman-Eid/ralor-dlss5-enhancer (175 stars)",
+   "takeaway": "Visual pipeline enhancer tunes render looks",
+   "summary": "Ralor DLSS Five Enhancer offers creators preset swapping and granular look tuning in visual pipelines.",
+   "source": "GitHub",
+   "link": "https://github.com/Sleiman-Eid/ralor-dlss5-enhancer",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261209-0536/pic6.jpg"
+   },
+   "label": null,
+   "start": 550.75
+  },
+  {
+   "segment": 2,
+   "headline": "thinkingmachines/Inkling-2-Mini (image-text-to-text, 4160 likes)",
+   "takeaway": "Inkling Two Mini tops trending models",
+   "summary": "Thinking Machines captures creator interest with Inkling Two Mini for image and text processing.",
+   "source": "Hugging Face",
+   "link": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face",
+    "type": "demo",
+    "url": "episodes/20261209-0536/pic7.jpg"
+   },
+   "label": null,
+   "start": 636.9
+  },
+  {
+   "segment": 2,
+   "headline": "Amazon-FMR/Ergo (text-generation, 2770 likes)",
+   "takeaway": "Amazon Ergo gains traction on Hugging Face",
+   "summary": "Amazon releases Ergo, an emerging text generation model earning fast traction in the community.",
+   "source": "Hugging Face",
+   "link": "https://huggingface.co/Amazon-FMR/Ergo",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face",
+    "type": "demo",
+    "url": "episodes/20261209-0536/pic8.jpg"
+   },
+   "label": null,
+   "start": 727.75
+  },
+  {
+   "segment": 2,
+   "headline": "Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation",
+   "takeaway": "Fuxi harmonizes visual AI generation",
+   "summary": "Researchers propose Fuxi to reconcile semantic understanding and fine detail generation in one network.",
+   "source": "Hugging Face Papers",
+   "link": "https://huggingface.co/papers/2612.09674",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face Papers",
+    "type": "demo",
+    "url": "episodes/20261209-0536/pic9.jpg"
+   },
+   "label": null,
+   "start": 818.38
+  }
+ ],
+ "lines": [
+  {
+   "t": 1.5,
+   "text": "Good morning. It is Wednesday, the ninth of December, and you are tuned to Denoize FM with Bella.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 8.93,
+   "text": "Wherever you are settling in, whether you have your first coffee poured beside an open Figma canvas or your node graphs are already quietly humming in ComfyUI, take a gentle breath and let the morning find its rhythm.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 24.05,
+   "text": "We have a thoughtful collection of updates for you today, exploring fresh approaches to layered image generation, real-time video experiments, and clever community utilities to keep your creative pipelines running smoothly.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 39.5,
+   "text": "Let us step through the news together at an easy, unhurried pace.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 47.75,
+   "text": "Starting our morning with a major shift in how generative image models integrate into professional design suites, Google has announced Nano Banana Three.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 58.77,
+   "text": "This new model is tailored directly to production workflows that previously depended on manual raster and vector software.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 68.08,
+   "text": "Rather than outputting a single flat bitmap, the model splits finished compositions into as many as six distinct editable layers.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 77.83,
+   "text": "It natively generates transparent backgrounds and can export vector assets as clean, editable scalable vector graphics.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 87.3,
+   "text": "Creators can output imagery at resolutions climbing up to eight-K, making it suitable for print, interface mockups, and large-format digital canvases.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 98.65,
+   "text": "The model is rolling out broadly across Google services while also embedding directly into creative ecosystems like Adobe Firefly and Figma Weave.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 110.28,
+   "text": "For node designers and illustrators, having an image model that respects structural composition means far less time spent extracting subjects and rebuilding asset hierarchies by hand.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 124.92,
+   "text": "Turning toward experimental research, Apple has quietly revealed a glimpse into how we might direct synthetic motion in real time.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 134.45,
+   "text": "The company has introduced an experimental artificial intelligence model that allows creators to interact directly with video content as it is actively being generated.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 146.57,
+   "text": "Instead of submitting a static prompt and waiting for the full render to complete, the system invites ongoing interaction during synthesis.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 156.65,
+   "text": "This approach fundamentally shifts video generation from a passive batch rendering queue into an exploratory, responsive canvas.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 166.85,
+   "text": "While specific technical parameters remain under wraps, the implications for interactive storytelling and digital animation are immediately apparent.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 177.78,
+   "text": "Node artists who build complex video generation graphs know how frustrating blind parameter tuning can be when waiting on frame interpolation.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 189.1,
+   "text": "Having live, tactile feedback during the generation phase could soon bridge the gap between procedural timeline editing and direct artistic performance.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 201.45,
+   "text": "In the world of commercial graphic platforms, Canva is making a focused effort to recalibrate its creative automation features.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 210.45,
+   "text": "The design platform has launched Cora, an artificial intelligence agent designed specifically to revitalize and streamline its recent tool rollout.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 221.6,
+   "text": "After facing friction with earlier autonomous features, the company built this new agentic assistant to better support designers throughout their visual creation process.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 233.57,
+   "text": "Cora is engineered to handle tasks across design documents, offering contextual guidance and automating repetitive layout adjustments.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 243.93,
+   "text": "Rather than forcing creators to navigate disconnected generative menus, the agent aims to act as an ambient companion inside the workspace.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 254.38,
+   "text": "For production teams and multi-disciplinary designers, a dependable agent means fewer tedious template adjustments and smoother handoffs between rough concepts and polished marketing assets.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 268.0,
+   "text": "This launch shows how major suites are recognizing that generative features must genuinely integrate into workflow logic rather than sitting as novelty side panels.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 281.23,
+   "text": "Meanwhile, an intriguing development around model capabilities and safety guardrails has emerged from Anthropic.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 290.0,
+   "text": "The laboratory has officially barred users from applying its Claude models to cryptanalysis, reacting to evidence that advanced language models might uncover structural weaknesses in widely used internet encryption.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 305.48,
+   "text": "The team cautioned that implementing these protective filters might inadvertently catch benign academic inquiries, including research into fundamental number theory.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 317.18,
+   "text": "At the same time, Anthropic mathematician Levent Alpöge has reported notable progress in producing machine-assisted mathematical proofs, demonstrating the model's profound analytical depth.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 331.55,
+   "text": "This dual situation highlights the delicate balance laboratories face when frontier reasoning capabilities begin brushing against systemic cybersecurity protocols.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 343.82,
+   "text": "For designers and developers who rely on Claude for code synthesis, algorithmic reasoning, and pipeline logic, the policy update serves as a reminder of how quickly safety constraints evolve around high-level reasoning engines.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 360.02,
+   "text": "It underscores why understanding the shifting parameters of foundational model access is vital when architecting long-term creative and technical workflows.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 374.65,
+   "text": "Shifting our attention over to the open-source codebases, our first repository spotlight brings sophisticated resolution scaling directly to local nodes.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 386.38,
+   "text": "Developer Pedro Marinho has published an integration that brings Kandinsky six point zero Video Super Resolution two point zero and Image Super Resolution natively into ComfyUI.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 401.15,
+   "text": "The custom node repository allows creators to upscale video content by two times, two point two five times, or four times across arbitrary sequence lengths without running into conventional memory limits.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 417.1,
+   "text": "Still images can also be elevated smoothly by factors of two or four, backed by custom computation kernels designed for optimal throughput.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 428.02,
+   "text": "The package supports both sixteen-bit brain floating point and eight-bit integer formats to maintain sharp frame fidelity while conserving vital local video memory.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 440.0,
+   "text": "For motion designers working with heavy diffusion outputs, having access to an efficient, native upscaler inside their graph eliminates cumbersome round-trips to external post-processing software.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 454.32,
+   "text": "It represents a substantial quality-of-life boost for anyone aiming to deliver pristine, high-resolution renders from locally managed node pipelines.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 466.62,
+   "text": "Moving along the node graph, another rising project is simplifying the setup for running heavy diffusion video pipelines on local hardware.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 476.7,
+   "text": "A contributor named Hypervisor forty-two has packaged a dedicated standalone build and mod loader tailored specifically for the Hunyuan video architecture on Windows systems.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 489.43,
+   "text": "Operating open-source video models often requires wrestling with fragile dependencies, missing dynamic libraries, and mismatched environment paths.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 500.77,
+   "text": "This project bundles the necessary runtime components into an accessible standalone format that runs reliably across sixty-four-bit Windows ten and eleven installations.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 513.75,
+   "text": "By taking the friction out of configuration, it allows motion artists to jump straight into exploring Hunyuan video generation workflows without spending hours debugging terminal environments.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 527.35,
+   "text": "For visual creators who want to test the boundaries of open video models without compromising their primary ComfyUI setup, having an isolated, pre-configured loader is a welcome relief.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 541.48,
+   "text": "It paves a smooth path toward stable experimentation with high-parameter open-source generative video.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 550.75,
+   "text": "Rounding out our repository highlights, an intriguing new utility focuses on giving artists refined control over visual rendering aesthetics.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 561.52,
+   "text": "Developer Sleiman Eid has shared a project called Ralor DLSS Five Enhancer, created to help users fine-tune their visual output pipelines with exceptional ease.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 574.05,
+   "text": "The tool provides a clean interface for swapping render presets, adjusting stylistic weights, and shaping the exact visual tone of a generated scene.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 585.3,
+   "text": "Rather than accepting the raw output of a diffusion pass as final, creators can route their frames through tailored enhancement presets to dial in desired texture, sharpness, and mood.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 598.38,
+   "text": "This level of post-generation refinement is especially valuable for concept artists and game illustrators who need their synthetic visual assets to match strict art direction standards.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 611.95,
+   "text": "By treating aesthetic grading as a modular, configurable stage, the project empowers creators to establish cohesive looks across entire asset libraries.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 623.52,
+   "text": "It is a quiet reminder that the most compelling generative workflows often thrive in the nuanced polishing stages that follow raw inference.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 636.9,
+   "text": "Turning our gaze to Hugging Face, our first trending model pick is capturing significant enthusiasm across the multimodal community.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 647.08,
+   "text": "The research group Thinking Machines has seen rapid adoption of their Inkling Two Mini model, quickly gathering more than four thousand community likes on the platform.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 658.7,
+   "text": "Built as an image-text-to-text architecture, the model specializes in interpreting visual inputs and producing structured, highly articulate textual responses.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 670.98,
+   "text": "Its lightweight compact footprint makes it especially attractive for creators who need rapid visual analysis without deploying massive enterprise infrastructure.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 682.58,
+   "text": "The model demonstrates impressive competence at reading complex visual scenes, identifying nuanced spatial relationships, and translating creative imagery into descriptive language.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 695.98,
+   "text": "For workflow architects, lightweight vision-language models like this serve as excellent perception engines inside automated node graphs, capable of evaluating image composition, inspecting intermediate renders, and generating targeted refinement prompts.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 714.45,
+   "text": "Having such responsive multimodal intelligence running locally or on modest cloud instances opens up countless possibilities for autonomous creative pipelines.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 727.75,
+   "text": "Also climbing the Hugging Face leaderboard this morning is an impressive new language offering from Amazon's foundational research division.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 738.12,
+   "text": "Amazon has published Ergo, a text generation model that has swiftly collected thousands of community favorites among practitioners looking for reliable open-weight reasoning.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 750.9,
+   "text": "The model represents a concerted effort to deliver robust, predictable language processing capable of handling complex generative instructions with high adherence.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 763.42,
+   "text": "In creative environments, dependable text backbones are essential for breaking down creative briefs, structuring node parameters, and generating cohesive narrative threads for visual projects.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 777.0,
+   "text": "Ergo is structured to provide consistent responses across a wide variety of compositional prompts without succumbing to the erratic drift that often plagues conversational weights.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 790.3,
+   "text": "For creative technologists constructing multi-agent workflows, finding an open model that consistently respects schema formatting and creative constraints can make or break an automated production chain.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 804.95,
+   "text": "Its rising popularity on Hugging Face reflects a sustained appetite for focused, dependable models that can serve as the structural backbone of creative systems.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 818.38,
+   "text": "Finally, our morning paper selection dives into a fascinating theoretical insight regarding how neural networks understand and generate visual media simultaneously.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 831.17,
+   "text": "A new research paper presents Fuxi, a tri-level coordination framework designed to resolve the hidden friction inside unified multimodal architectures.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 843.58,
+   "text": "The authors explain that while image understanding relies heavily on abstract, high-level semantics, image generation demands extreme fidelity to fine-grained spatial textures.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 857.05,
+   "text": "Interestingly, their gradient analysis revealed that these two competing tasks do not inherently conflict in optimization directions, despite their differing computational needs.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 869.85,
+   "text": "Fuxi introduces an intelligent coordination mechanism that balances high-level conceptual reasoning with low-level spatial detail across a single unified neural backbone.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 883.33,
+   "text": "This breakthrough is particularly meaningful for creative tools, as future image editors will increasingly need to simultaneously comprehend complex compositional instructions and synthesize pixel-perfect edits within the same pass.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 900.2,
+   "text": "By eliminating architectural conflict, this research paves the way toward unified models that can seamlessly see, reason about, and paint visual ideas without compromising on detail or coherence.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 918.27,
+   "text": "That brings us to the close of this morning's creative intelligence bulletin here on Denoize FM.",
+   "segment": 3,
+   "story": -1
+  },
+  {
+   "t": 925.7,
+   "text": "I hope these stories spark a quiet moment of inspiration as you dive into your canvases, node trees, and design systems today.",
+   "segment": 3,
+   "story": -1
+  },
+  {
+   "t": 935.58,
+   "text": "Remember to take things one node and one layer at a time, giving your ideas room to breathe and take shape.",
+   "segment": 3,
+   "story": -1
+  },
+  {
+   "t": 943.6,
+   "text": "I am Bella, wishing you a calm, focused, and deeply creative Wednesday.",
+   "segment": 3,
+   "story": -1
+  },
+  {
+   "t": 949.52,
+   "text": "Stay inspired, keep your graphs tidy, and I will be back with more gentle updates as the day unfolds.",
+   "segment": 3,
+   "story": -1
+  }
+ ]
+}

@@ -1,0 +1,505 @@
+{
+ "id": "20261208-0322",
+ "created": "2026-12-08T03:22:31+00:00",
+ "title": "Tuesday 7 AM",
+ "duration": 569.65,
+ "audio": "episodes/20261208-0322/voice.m4a",
+ "segments": [
+  {
+   "id": "headlines",
+   "title": "Headlines",
+   "color": "#F5C842",
+   "focus": "The biggest creative generative-AI news: image, video, 3D, audio and design tools.",
+   "start": 26.68
+  },
+  {
+   "id": "comfy",
+   "title": "Comfy Corner",
+   "color": "#A98BFF",
+   "focus": "ComfyUI and node-based workflows: releases, new custom nodes, workflows people are sharing.",
+   "start": 189.15
+  },
+  {
+   "id": "repos",
+   "title": "Trending Repos",
+   "color": "#FF7A59",
+   "focus": "Fast-rising new GitHub projects for creative AI.",
+   "start": 241.5
+  },
+  {
+   "id": "hf",
+   "title": "Hugging Face Picks",
+   "color": "#5EB8FF",
+   "focus": "Trending models and Spaces on Hugging Face, plus one interesting paper explained simply.",
+   "start": 406.07
+  }
+ ],
+ "stories": [
+  {
+   "segment": 0,
+   "headline": "Alibaba Cloud Unveils HappyWan: Next-Generation Flagship AI Video Model Tops Seedance 2.5 in Independent Blind Benchmarks",
+   "takeaway": "HappyWan video model debut",
+   "summary": "Alibaba Cloud unveils the HappyWan video model which tops independent benchmarks.",
+   "source": "USA Today",
+   "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOUkN5SVoyYVQ0ZHlkYVVFdWhHYldELVE1RDUyQVIxcmhOMUd3bkI5Nno3aVpYUGZ2TnRDcWZUdFp1U1Q2a2pRTGRzbVZTYkNROW1ZeTNyU3BiRi1vMjVDOGJob2djRFZJN0diUGp5LUhEamo1SVYzY3cyVkVBaGZMYW5SNUd0am1BdlRxYjVleUVKWVN4OUN6SElpYVY5LWZSRE84QzcycXBNSXJ4TEs2bGJUd1lfeVMxU3FXdGc5SDVwWG9HaWozMGRSTmdCeWI5OGZ6MlpaSmwwSEJDMmdjTzZZYWk2MFpwX1lKQTQ4VEdnVE12WmsyeW5tUjE0TG9ud3c?oc=5",
+   "picture": null,
+   "label": "follow_up",
+   "start": 26.68
+  },
+  {
+   "segment": 0,
+   "headline": "Shengshu's Vidu S3 Opens Three Real-Time Video Models for Avatar, Editing and Code-Driven Gaming",
+   "takeaway": "Vidu S3 real-time models",
+   "summary": "Shengshu opens three real-time video models for avatars and editing.",
+   "source": "AI Weekly",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcFNuV1dJSXhXaHdzd1FwOUFSekVuXzBXX0RYUUlHTmNVNGpaUnNKWW4xRk01VjR5N3pBMVMwNUNUWlZCNlZQQi1Vem82LU1xLWNJeXdYMk43dnRlT2NMemxJZDVETW5pSF9aU2hpeXktZUYwdnY5dlZ5YUwyWFV0b1d1SGN2VWEyQnlSaVM4dUF0UGFBX2tsbzlQLTVrcEp5eVdvVw?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 83.58
+  },
+  {
+   "segment": 0,
+   "headline": "Figma’s Dylan Field refuses to be an ‘AI loser’",
+   "takeaway": "Figma AI strategy",
+   "summary": "Figma CEO Dylan Field discusses embracing AI tools in design platforms.",
+   "source": "Fast Company",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVmtfMXgwMEs3NHdvdi1sTXcyWXRvajRtaTdiVWNBR2J6aFhwUFQwaGt0WmhuSm5fMG5mRTBsYVM4em5KaXBWN0dtb1o4OGpUVGxrMnlEVV9vZmF0elNldUFHTU5CQzR0YWtJTU9hV2VNaUhpV2Z4Z0ZUNHM4cTNjMHF3?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 134.28
+  },
+  {
+   "segment": 1,
+   "headline": "v0.47.0",
+   "takeaway": "ComfyUI update with partner nodes",
+   "summary": "ComfyUI version 0.47.0 adds Tripo Smart UV and Ideogram text-to-image nodes.",
+   "source": "github.com",
+   "link": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+   "picture": null,
+   "label": "repeat",
+   "start": 189.15
+  },
+  {
+   "segment": 2,
+   "headline": "wice2261-ux/atelier-board (9 stars)",
+   "takeaway": "Atelier board canvas",
+   "summary": "Atelier board offers interactive composition for AI prompting and metadata recovery.",
+   "source": "GitHub",
+   "link": "https://github.com/wice2261-ux/atelier-board",
+   "picture": {
+    "kind": "video",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261208-0322/pic4.mp4"
+   },
+   "label": null,
+   "start": 241.5
+  },
+  {
+   "segment": 2,
+   "headline": "amgasanoff-bot/AM-Studio (32 stars)",
+   "takeaway": "AM Studio local image tool",
+   "summary": "AM Studio provides a lightweight cross-platform desktop GUI for local generation.",
+   "source": "GitHub",
+   "link": "https://github.com/amgasanoff-bot/AM-Studio",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261208-0322/pic5.jpg"
+   },
+   "label": null,
+   "start": 295.25
+  },
+  {
+   "segment": 2,
+   "headline": "quietbig/image-line-sytrus (330 stars)",
+   "takeaway": "Sytrus synth plugin",
+   "summary": "Image Line Sytrus brings hybrid FM and subtractive synthesis to sound design.",
+   "source": "GitHub",
+   "link": "https://github.com/quietbig/image-line-sytrus",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261208-0322/pic6.jpg"
+   },
+   "label": null,
+   "start": 349.62
+  },
+  {
+   "segment": 3,
+   "headline": "Qwen/Qwen4-35B-A3B (image-text-to-text, 6518 likes)",
+   "takeaway": "Qwen4 model family trends",
+   "summary": "Qwen4-35B-A3B emerges as a popular multimodal model on Hugging Face.",
+   "source": "Hugging Face",
+   "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face",
+    "type": "demo",
+    "url": "episodes/20261208-0322/pic7.jpg"
+   },
+   "label": null,
+   "start": 406.07
+  },
+  {
+   "segment": 3,
+   "headline": "baidu/Unlimited-SVG (194 likes)",
+   "takeaway": "Unlimited SVG generation",
+   "summary": "Baidu's Unlimited-SVG space explores scalable vector graphic generation.",
+   "source": "Hugging Face",
+   "link": "https://huggingface.co/spaces/baidu/Unlimited-SVG",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face",
+    "type": "demo",
+    "url": "episodes/20261208-0322/pic8.jpg"
+   },
+   "label": "follow_up",
+   "start": 453.43
+  },
+  {
+   "segment": 3,
+   "headline": "Structuring Robotic Harnesses Through Adversarial and Collaborative Play",
+   "takeaway": "Robotic harness paper",
+   "summary": "A new research paper examines structuring robotic harnesses through adversarial play.",
+   "source": "Hugging Face Papers",
+   "link": "https://huggingface.co/papers/2611.37676",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face Papers",
+    "type": "demo",
+    "url": "episodes/20261208-0322/pic9.jpg"
+   },
+   "label": null,
+   "start": 499.02
+  }
+ ],
+ "lines": [
+  {
+   "t": 1.5,
+   "text": "Good morning, and welcome back to Denoize FM.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 5.75,
+   "text": "It is Tuesday, the eighth of December, and as the morning light settles in, we have a wonderfully quiet hour ahead to explore what is new in creative AI.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 16.93,
+   "text": "Grab your coffee, settle into your workspace, and let us look at what the community has been building.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 26.68,
+   "text": "To start our morning headlines, let us talk about a major release in the video generation space.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 33.58,
+   "text": "Alibaba Cloud has officially unveiled HappyWan, their next-generation flagship artificial intelligence video model.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 42.67,
+   "text": "In independent blind benchmarks, this new model has managed to top competitors like Seedance 2.5, impressing early testers with its fluid motion and coherence.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 55.17,
+   "text": "The system works by analyzing text prompts or source frames and predicting subsequent pixel changes using advanced diffusion transformers.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 65.78,
+   "text": "For digital artists and video creators, this means higher quality motion synthesis without the usual artifacting we have seen in older models.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 76.28,
+   "text": "It is a notable step forward for anyone working on generative video pipelines.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 83.58,
+   "text": "Moving on to real-time generative workflows, Shengshu has just opened up three distinct video models under their Vidu S3 banner.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 93.35,
+   "text": "These models are specifically tailored for avatar creation, direct video editing, and code-driven gaming scenarios.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 102.17,
+   "text": "The underlying technology focuses on reducing latency so that video frames can be generated on the fly rather than through lengthy batch rendering.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 113.6,
+   "text": "Plainly speaking, it bridges the gap between static asset generation and live interactive media generation.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 122.2,
+   "text": "For creative directors and game developers, this opens up immediate possibilities for dynamic characters that respond instantly to user input.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 134.28,
+   "text": "In the world of collaborative interface design, Figma Chief Executive Officer Dylan Field has made headlines by firmly rejecting the label of an artificial intelligence laggard.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 147.22,
+   "text": "In a recent discussion, he emphasized how deeply generative features are being integrated into the core design ecosystem.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 156.25,
+   "text": "Rather than viewing machine learning as a separate add-on, the platform is weaving prompt-based editing and layout suggestions directly into vector workflows.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 167.53,
+   "text": "This integration happens through underlying neural networks that interpret user intent and structure canvas elements automatically.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 177.15,
+   "text": "For UI and UX designers, it represents a shift toward more conversational, fluid ways of building digital products.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 189.15,
+   "text": "Let us move over to our Comfy Corner, where node-based workflows get even more powerful.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 196.05,
+   "text": "Version zero point forty-seven point zero of ComfyUI has dropped, bringing some exciting partner node integrations to our graphs.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 206.1,
+   "text": "This update introduces the Tripo Smart UV node for automated texturing alongside Ideogram's latest text-to-image and editing modules.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 216.82,
+   "text": "Under the hood, these partner nodes connect proprietary cloud APIs directly into your local execution graph as native pipeline steps.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 227.53,
+   "text": "For node graph operators, it means you can now blend local open-weights diffusion steps with specialized cloud services seamlessly in one canvas.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 241.5,
+   "text": "Taking a look at trending repositories this week, Atelier Board has been catching the eye of many digital artists.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 249.78,
+   "text": "It is an interactive composition and critique canvas designed specifically for advanced image prompting workflows.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 258.65,
+   "text": "The tool works by parsing ComfyUI metadata, allowing you to recover your exact generation parameters, combine multi-reference collages, and export native workflow files.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 271.85,
+   "text": "Underneath the interface, it leverages Model Context Protocol synchronization to keep your prompts and assets organized across different applications.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 282.9,
+   "text": "For creators juggling dozens of variations and complex node setups, it provides a clean, focused space to curate and refine visual ideas.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 295.25,
+   "text": "Another interesting project climbing the repository charts is AM Studio, a lightweight cross-platform desktop graphical user interface.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 306.12,
+   "text": "Built for Windows, Linux, and macOS, it lets you run local artificial intelligence image generation, photo restoration, and upscaling directly on your own machine.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 319.3,
+   "text": "It is powered by the efficient stable diffusion backends running on Vulkan or Metal, meaning it utilizes your local graphics card hardware effectively.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 330.38,
+   "text": "Plainly speaking, it gives you a clean desktop app to upscale and restore photos locally without needing an internet connection.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 339.68,
+   "text": "For designers who prefer keeping their rendering pipelines entirely private and offline, this is a very welcome utility.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 349.62,
+   "text": "For those of you dabbling in audio production alongside your visual work, the Image Line Sytrus repository has been seeing a lot of attention.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 360.18,
+   "text": "It is a hybrid frequency modulation and subtractive synthesizer plugin designed for electronic music production and sound design.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 370.52,
+   "text": "The plugin features a six-operator frequency modulation engine, drawable envelope and curve controls, per-part effect racks, and harmonic oscillator editing.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 382.43,
+   "text": "It works by combining multiple synthesis methods in a modular routing matrix, letting you sculpt complex evolving textures from scratch.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 392.52,
+   "text": "For multimedia creators building custom soundscapes for their video projects, it is a remarkably deep tool to have in your digital audio workstation.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 406.07,
+   "text": "Over on Hugging Face, the community has been eagerly exploring new multimodal models, with Qwen four thirty-five B standing out in the trending spaces.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 417.52,
+   "text": "This image-text-to-text model has accumulated thousands of likes for its strong reasoning and vision capabilities.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 426.3,
+   "text": "It processes both visual inputs and natural language text through an advanced transformer architecture that correlates pixel regions with semantic concepts.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 438.18,
+   "text": "For creative technologists, having a robust open-weights model capable of understanding detailed image layouts makes it ideal for automated tagging, captioning, and design analysis tasks.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 453.43,
+   "text": "Another fascinating project gaining traction on the hub is Baidu's Unlimited-SVG, which focuses on automated vector graphic generation.",
+   "segment": 3,
+   "story": 8
+  },
+  {
+   "t": 464.25,
+   "text": "Instead of outputting raster pixels, this model generates clean, scalable vector paths directly from prompts.",
+   "segment": 3,
+   "story": 8
+  },
+  {
+   "t": 472.77,
+   "text": "It works by predicting coordinate geometry and bezier curve control points rather than RGB values, ensuring that the resulting artwork scales infinitely without losing fidelity.",
+   "segment": 3,
+   "story": 8
+  },
+  {
+   "t": 486.68,
+   "text": "For graphic designers and vector artists, this represents a significant shift from raster-based diffusion toward editable, production-ready vector assets.",
+   "segment": 3,
+   "story": 8
+  },
+  {
+   "t": 499.02,
+   "text": "Finally, let us look at a thought-provoking research paper added to the Hugging Face reading list this week, focusing on structuring robotic harnesses through adversarial and collaborative play.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 512.17,
+   "text": "The paper addresses how foundation models generate code policies for physical tasks, but often struggle when faced with new object locations, camera views, or backgrounds.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 525.0,
+   "text": "To solve this, the authors propose an iterative coaching approach where weaknesses are intentionally exposed and tested before deployment, much like a coach training an athlete.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 537.62,
+   "text": "For those of us interested in how artificial intelligence systems learn and adapt to unstructured real-world environments, it offers a fascinating glimpse into robust policy training.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 553.67,
+   "text": "And that brings us to the end of this morning's bulletin.",
+   "segment": 4,
+   "story": -1
+  },
+  {
+   "t": 557.85,
+   "text": "Take a deep breath, settle into your nodes, and enjoy the rest of your creative workflow.",
+   "segment": 4,
+   "story": -1
+  },
+  {
+   "t": 564.4,
+   "text": "You are listening to Denoize FM.",
+   "segment": 4,
+   "story": -1
+  }
+ ]
+}

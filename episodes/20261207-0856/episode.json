@@ -1,0 +1,341 @@
+{
+ "id": "20261207-0856",
+ "created": "2026-12-07T08:56:09+00:00",
+ "title": "Monday 12 PM",
+ "duration": 275.62,
+ "audio": "episodes/20261207-0856/voice.m4a",
+ "segments": [
+  {
+   "id": "headlines",
+   "title": "Headlines",
+   "color": "#F5C842",
+   "focus": "The biggest creative generative-AI news: image, video, 3D, audio and design tools.",
+   "start": 20.25
+  },
+  {
+   "id": "comfy",
+   "title": "Comfy Corner",
+   "color": "#A98BFF",
+   "focus": "ComfyUI and node-based workflows: releases, new custom nodes, workflows people are sharing.",
+   "start": 91.28
+  },
+  {
+   "id": "repos",
+   "title": "Trending Repos",
+   "color": "#FF7A59",
+   "focus": "Fast-rising new GitHub projects for creative AI.",
+   "start": 130.88
+  },
+  {
+   "id": "hf",
+   "title": "Hugging Face Picks",
+   "color": "#5EB8FF",
+   "focus": "Trending models and Spaces on Hugging Face, plus one interesting paper explained simply.",
+   "start": 198.07
+  }
+ ],
+ "stories": [
+  {
+   "segment": 0,
+   "headline": "PokéWorld Three-Stage Training Lifts Video World Model History Score From 1% to 86% on Pokémon Emerald",
+   "takeaway": "Video world model accuracy jumps",
+   "summary": "PokéWorld three-stage training lifts a video world model history score from one to eighty-six percent.",
+   "source": "AI Weekly",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRml3LVZBbGFmaFBNZTVIcmdQOXRmaVNFSl9xREpVc1JPR1ZEU09wNDMzX3NDV3NkcFVnUnQtRkQxMDJQZzhZTzdjVFQyNk9BdkJWemVTdEk3VHI2TC0wZnA3M292OEx5WmFDQVFMUnZCVFJpQzBtUXF5UnlOS2p2d3pfVThTNmszUzZ1SGFwT25lSUxDUTFIM1NEYzlscXZQcVFhYTFHNA?oc=5",
+   "picture": {
+    "kind": "image",
+    "credit": "Photo: nalends, CC BY-ND 2.0",
+    "type": "openverse",
+    "url": "episodes/20261207-0856/pic0.jpg"
+   },
+   "label": null,
+   "start": 20.25
+  },
+  {
+   "segment": 0,
+   "headline": "Netflix’s GlowNet AI Turns Low-Quality 8-Bit Videos Into Stunning 16-Bit 4K HDR Footage",
+   "takeaway": "GlowNet transforms 8-bit to 4K",
+   "summary": "Netflix's GlowNet AI turns low-quality 8-bit videos into stunning 16-bit 4K HDR footage.",
+   "source": "Wccftech",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQzlKN3oxa3V2andqc2Rfd0MzMGp3cWhVcXp5V3M2dlhiM01kM0hvbG1JZEE4SXQ2a0pRTHp1ejRHd1k1SDBMdFhUVlZmNE1DbGhfR1FrcG5NN3Y0NEVKNDAtRnBYSXoyV3dxNFJySkJ4MVdrTnpXQ1JKcmtOT0FMOEhiMUhDYzhGbl9MVmtMampHdDJtYkVGWXRBV3BMeG96eFVyN1RiZGowUVZr0gGyAUFVX3lxTE9SRm53Z3k1VmFJNFJHRXBtQTA2UEdkZUh1NTIxRjFCNWNrdURaLXBUWGJycHFncmthcUkxODlTRUlCYVBPNXRHNXRJZWFoZzJoeGxpaGtZbUx3ZEViZ21pNUdINFJUQzNVSlEwbko0OWw1Z1p5LVhlVGVqS0Fnc3MtZ09ZLTB4bVpsTVFpTlJOYWJBVTNyQ3lnM3dtWGdCTWFIS0hURWtZUE04Mm9aR2lSMUE?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 56.45
+  },
+  {
+   "segment": 1,
+   "headline": "v0.47.0",
+   "takeaway": "ComfyUI update brings partner nodes",
+   "summary": "ComfyUI version 0.47.0 adds partner node checks, a Tripo smart UV node, and Ideogram 4.6.",
+   "source": "github.com",
+   "link": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+   "picture": null,
+   "label": null,
+   "start": 91.28
+  },
+  {
+   "segment": 2,
+   "headline": "SyntaxDiffusion/ComfySwarm (25 stars)",
+   "takeaway": "Claude agents build ComfyUI flows",
+   "summary": "ComfySwarm deploys a swarm of Claude agents to build ComfyUI workflows live on your canvas.",
+   "source": "GitHub",
+   "link": "https://github.com/SyntaxDiffusion/ComfySwarm",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261207-0856/pic3.jpg"
+   },
+   "label": null,
+   "start": 130.88
+  },
+  {
+   "segment": 2,
+   "headline": "IgorAherne/Spellcast3d (426 stars)",
+   "takeaway": "Spellcast3d generates 3D assets",
+   "summary": "Spellcast3d offers a fast image to 3D, retopology, and texture pipeline for game developers.",
+   "source": "GitHub",
+   "link": "https://github.com/IgorAherne/Spellcast3d",
+   "picture": {
+    "kind": "video",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261207-0856/pic4.mp4"
+   },
+   "label": null,
+   "start": 163.7
+  },
+  {
+   "segment": 3,
+   "headline": "baidu/Unlimited-SVG (image-text-to-text, 2594 likes)",
+   "takeaway": "Unlimited-SVG brings vector generation",
+   "summary": "Baidu's Unlimited-SVG model trends on Hugging Face for image text to text vector tasks.",
+   "source": "Hugging Face",
+   "link": "https://huggingface.co/baidu/Unlimited-SVG",
+   "picture": {
+    "kind": "video",
+    "credit": "Demo from Hugging Face",
+    "type": "demo",
+    "url": "episodes/20261207-0856/pic5.mp4"
+   },
+   "label": null,
+   "start": 198.07
+  },
+  {
+   "segment": 3,
+   "headline": "kandinskylab/Kandinsky-ImageSR-2.0-Demo (337 likes)",
+   "takeaway": "Kandinsky ImageSR demo lands",
+   "summary": "The Kandinskylab Kandinsky ImageSR 2.0 demo arrives on Hugging Face for super-resolution.",
+   "source": "Hugging Face",
+   "link": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face",
+    "type": "demo",
+    "url": "episodes/20261207-0856/pic6.jpg"
+   },
+   "label": null,
+   "start": 231.22
+  }
+ ],
+ "lines": [
+  {
+   "t": 1.5,
+   "text": "Welcome back to Denoize FM, your calm afternoon space for creative AI on this Monday, December the seventh.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 10.32,
+   "text": "Let's settle in and take a gentle look at what is moving through the generative pipelines today.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 20.25,
+   "text": "Let us ease into our first story with a fascinating leap in video generation.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 26.5,
+   "text": "PokéWorld has introduced a three-stage training method that lifts a video world model history score from one percent up to eighty-six percent on Pokémon Emerald.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 38.6,
+   "text": "This matters because better historical consistency in video models helps us maintain coherent object tracking across frames.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 48.38,
+   "text": "It is a wonderful step forward for anyone building complex video synthesis pipelines.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 56.45,
+   "text": "Moving on to video enhancement, Netflix has shared details on their GlowNet AI system.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 63.45,
+   "text": "It turns low-quality 8-bit videos into stunning 16-bit 4K HDR footage with remarkable clarity.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 72.38,
+   "text": "For creative designers working with legacy archives or low-res source material, this tool saves countless hours of manual upscaling.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 82.5,
+   "text": "It is a peaceful reminder of how far our restoration tech has matured.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 91.28,
+   "text": "Let us drift over to our Comfy Corner for a moment.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 95.53,
+   "text": "Version 0.47.0 of ComfyUI has quietly dropped, bringing some lovely new partner nodes to the canvas.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 104.72,
+   "text": "It introduces a Tripo smart UV node alongside Ideogram version 4.6 for text to image and editing tasks.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 114.53,
+   "text": "This matters because having native integration for these specialized services keeps our node-based workflows streamlined and local.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 124.15,
+   "text": "It keeps the creative friction wonderfully low.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 130.88,
+   "text": "In our trending repositories today, we find something quite unique for node builders.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 137.25,
+   "text": "A project called ComfySwarm deploys a swarm of Claude agents that build ComfyUI workflows live on your canvas, each with its own cursor.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 147.75,
+   "text": "This matters because it turns prompt engineering into a collaborative assistant experience directly inside your workspace.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 156.78,
+   "text": "It feels like having a pair programmer sitting right beside your node graph.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 163.7,
+   "text": "Next up in open source tools is Spellcast3d, a repository gaining attention for rapid asset creation.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 172.72,
+   "text": "It provides a fast image to 3D, retopology, and texture pipeline tailored for game developers with moderate hardware.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 182.18,
+   "text": "For 3D artists and designers, bypassing tedious manual modeling steps frees up energy for pure aesthetics.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 190.93,
+   "text": "It is a neat addition to any local pipeline.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 198.07,
+   "text": "Over on Hugging Face, the Baidu Unlimited-SVG model has been gathering praise and likes.",
+   "segment": 3,
+   "story": 5
+  },
+  {
+   "t": 205.38,
+   "text": "It focuses on image text to text workflows specifically tailored for vector output.",
+   "segment": 3,
+   "story": 5
+  },
+  {
+   "t": 212.25,
+   "text": "This matters to digital designers because clean, scalable SVGs integrate much better into layout software like Figma than raster files do.",
+   "segment": 3,
+   "story": 5
+  },
+  {
+   "t": 223.9,
+   "text": "It bridges the gap between generative AI and traditional design assets.",
+   "segment": 3,
+   "story": 5
+  },
+  {
+   "t": 231.22,
+   "text": "We also see the Kandinsky ImageSR 2.0 demo trending on the hub for super-resolution tasks.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 239.0,
+   "text": "It offers reliable image sharpening and scaling for your generated outputs.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 245.1,
+   "text": "Having these lightweight restoration models accessible helps us polish our final frames before export.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 253.35,
+   "text": "It is all about getting that crisp, gallery-ready finish right from your local machine.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 262.4,
+   "text": "That is all for this afternoon's bulletin on Denoize FM.",
+   "segment": 4,
+   "story": -1
+  },
+  {
+   "t": 267.3,
+   "text": "Take a deep breath, stretch your shoulders, and enjoy the rest of your creative workflow.",
+   "segment": 4,
+   "story": -1
+  }
+ ]
+}

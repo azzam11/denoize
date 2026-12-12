@@ -1,0 +1,496 @@
+{
+ "id": "20261208-0309",
+ "created": "2026-12-08T03:09:35+00:00",
+ "title": "Tuesday 7 AM",
+ "duration": 494.6,
+ "audio": "episodes/20261208-0309/voice.m4a",
+ "segments": [
+  {
+   "id": "headlines",
+   "title": "Headlines",
+   "color": "#F5C842",
+   "focus": "The biggest creative generative-AI news: image, video, 3D, audio and design tools.",
+   "start": 17.85
+  },
+  {
+   "id": "comfy",
+   "title": "Comfy Corner",
+   "color": "#A98BFF",
+   "focus": "ComfyUI and node-based workflows: releases, new custom nodes, workflows people are sharing.",
+   "start": 138.62
+  },
+  {
+   "id": "repos",
+   "title": "Trending Repos",
+   "color": "#FF7A59",
+   "focus": "Fast-rising new GitHub projects for creative AI.",
+   "start": 198.72
+  },
+  {
+   "id": "hf",
+   "title": "Hugging Face Picks",
+   "color": "#5EB8FF",
+   "focus": "Trending models and Spaces on Hugging Face, plus one interesting paper explained simply.",
+   "start": 363.48
+  }
+ ],
+ "stories": [
+  {
+   "segment": 0,
+   "headline": "Alibaba's HappyWan AI video model debuts on fal with 45-second scenes",
+   "takeaway": "HappyWan video model debuts",
+   "summary": "Alibaba's HappyWan AI video model debuts on fal with 45-second scenes",
+   "source": "MLQ.ai",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQOG94UHNSQTdOYjNVTDFWTkM1X0tkNXFoaTdGNzNuczVydGxBMG1EeE5VcWFpQ0NURjVLRWVNQ1ZoUnhEQUN5SXlqajdGR0dKbS1CYnZhSGQwaXFqYTZ3Um1NcUhDbFJqbVlvanQ0NVRkRFR0WFl4dTlNdXkxNWhldXJGVlBTMTJaNklvT0tlSDlXdjZlZ3JJOTFoOVFpbVUxTlhSQlpNRjNtOW1WMUhablN4UDRUM2tiM3JRZEttVXl4Qnky?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 17.85
+  },
+  {
+   "segment": 0,
+   "headline": "Sans AI font turns scraped web text into gibberish for AI bots",
+   "takeaway": "Sans AI font protects text",
+   "summary": "Australia's RMIT University developed Sans AI, a font that makes text unreadable to AI bots",
+   "source": "the-decoder.com",
+   "link": "https://the-decoder.com/sans-ai-font-turns-scraped-web-text-into-gibberish-for-ai-bots/",
+   "picture": null,
+   "label": null,
+   "start": 79.58
+  },
+  {
+   "segment": 1,
+   "headline": "v0.47.0",
+   "takeaway": "ComfyUI update brings partner nodes",
+   "summary": "ComfyUI update introduces partner node checks and new Tripo and Ideogram nodes",
+   "source": "github.com",
+   "link": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+   "picture": null,
+   "label": "repeat",
+   "start": 138.62
+  },
+  {
+   "segment": 2,
+   "headline": "synvia-corp/Open-Higgsfield (173 stars)",
+   "takeaway": "Open-Higgsfield media studio",
+   "summary": "Open-source alternative to Higgsfield featuring 240 plus models and AI agent tools",
+   "source": "GitHub",
+   "link": "https://github.com/synvia-corp/Open-Higgsfield",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261208-0309/pic3.jpg"
+   },
+   "label": null,
+   "start": 198.72
+  },
+  {
+   "segment": 2,
+   "headline": "onuncapca1973/patchmind-free-api-for-blender (304 stars)",
+   "takeaway": "PatchMind free AI for Blender",
+   "summary": "Free AI plugin for Blender that edits only selected regions without requiring an API key",
+   "source": "GitHub",
+   "link": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261208-0309/pic4.jpg"
+   },
+   "label": null,
+   "start": 254.85
+  },
+  {
+   "segment": 2,
+   "headline": "lumtekvn/lumreels (594 stars)",
+   "takeaway": "Lumreels text to vertical video",
+   "summary": "Text to vertical video tool that codes each scene in HTML, SVG or WebGL",
+   "source": "GitHub",
+   "link": "https://github.com/lumtekvn/lumreels",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261208-0309/pic5.jpg"
+   },
+   "label": null,
+   "start": 306.25
+  },
+  {
+   "segment": 3,
+   "headline": "LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents",
+   "takeaway": "LongMemOS deterministic memory",
+   "summary": "Zero-LLM-write deterministic long-term memory operating system for enterprise AI agents",
+   "source": "Hugging Face Papers",
+   "link": "https://huggingface.co/papers/2612.04831",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face Papers",
+    "type": "demo",
+    "url": "episodes/20261208-0309/pic6.jpg"
+   },
+   "label": null,
+   "start": 363.48
+  },
+  {
+   "segment": 3,
+   "headline": "UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes",
+   "takeaway": "UniGaussianGPT 3D scenes",
+   "summary": "Unified autoregressive framework for understanding and generating composable 3D Gaussian scenes",
+   "source": "Hugging Face Papers",
+   "link": "https://huggingface.co/papers/2612.07585",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face Papers",
+    "type": "demo",
+    "url": "episodes/20261208-0309/pic7.jpg"
+   },
+   "label": null,
+   "start": 425.45
+  }
+ ],
+ "lines": [
+  {
+   "t": 1.5,
+   "text": "Good morning, Tuesday the eighth of December.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 5.38,
+   "text": "Welcome back to Denoize FM, your quiet space for creative AI, node-based pipelines, and unhurried design thinking.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 17.85,
+   "text": "Let us begin our morning with some fascinating video news from the wider generative community.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 25.05,
+   "text": "Alibaba has officially debuted their new video generation model, called HappyWan, right over on the fal platform.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 33.8,
+   "text": "This system lets creators generate cinematic video scenes that stretch up to forty-five seconds in length.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 41.77,
+   "text": "Under the hood, the model uses advanced temporal attention and motion dynamics to maintain scene consistency over long durations without breaking character.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 53.88,
+   "text": "For digital artists working on narrative shorts or mood films, having access to extended coherent shots changes everything.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 63.33,
+   "text": "Instead of stitching together choppy four-second clips, you can now direct flowing visual sequences with real narrative weight.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 72.4,
+   "text": "It is an exciting step forward for anyone exploring AI-assisted filmmaking.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 79.58,
+   "text": "Moving on to a clever development in copyright protection and data privacy.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 86.03,
+   "text": "Researchers at RMIT University in Australia have created a unique font called Sans AI.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 93.95,
+   "text": "The font is designed to make web text completely unreadable to automated scraping bots while remaining totally normal for human readers.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 104.08,
+   "text": "It works through a clever browser extension that dynamically swaps out the background code behind each typed letter.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 112.72,
+   "text": "While the scrapers ingest utter gibberish, anyone browsing the site sees clean, legible typography.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 120.6,
+   "text": "It is important to note that the tool cannot protect text embedded inside flat image screenshots.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 127.85,
+   "text": "Still, it offers a thoughtful way for writers and creators to shield their work from uninvited model training.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 138.62,
+   "text": "Let us settle into Comfy Corner for a look at the latest repository updates.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 144.8,
+   "text": "The recent release of ComfyUI brings several helpful quality-of-life improvements and exciting partner integrations.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 153.97,
+   "text": "Contributors have added a new partner node pull request check to ensure smooth third-party compatibility.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 162.12,
+   "text": "Alongside this, the update introduces a brand new Smart UV node from Tripo for automated mesh unwrapping.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 171.18,
+   "text": "It also integrates Ideogram version four point six directly into the existing text-to-image and editing pipelines.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 180.38,
+   "text": "For node-based designers, these native additions mean fewer workarounds when bridging external tools into local graphs.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 189.18,
+   "text": "It keeps your creative pipeline fast, modular, and entirely under your control.",
+   "segment": 1,
+   "story": 2
+  },
+  {
+   "t": 198.72,
+   "text": "Turning our attention to trending open-source projects on GitHub.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 204.07,
+   "text": "A new repository called Open Higgsfield has been making waves among creative technologists.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 211.4,
+   "text": "It functions as a free, open-source alternative to commercial media suites, housing over two hundred and forty models.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 220.35,
+   "text": "Creators can tap into diverse architectures ranging from Seedance and Kling to Veo, FLUX, and Wan.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 228.32,
+   "text": "The platform includes dedicated studios for advertising and short-form video production, backed by an autonomous AI agent.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 237.82,
+   "text": "You can easily self-host the entire system or spin it up on your own local GPU hardware.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 245.25,
+   "text": "It gives digital artists an expansive, unrestrictive toolkit for experimenting with multi-model pipelines.",
+   "segment": 2,
+   "story": 3
+  },
+  {
+   "t": 254.85,
+   "text": "Another fascinating project catching our eye is PatchMind, a free AI tool built specifically for Blender.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 263.48,
+   "text": "Instead of forcing you to regenerate an entire scene, this plugin lets you isolate exact edits.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 270.85,
+   "text": "You simply draw a region, select specific faces, or click a single object to retexture, restyle, or sculpt.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 279.5,
+   "text": "The best part is that it operates entirely locally without demanding any paid cloud API keys.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 287.45,
+   "text": "For 3D artists working long hours inside node networks, this kind of targeted control saves immense amounts of time.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 297.1,
+   "text": "It allows you to refine textures and geometry organically without breaking your existing workflow rhythm.",
+   "segment": 2,
+   "story": 4
+  },
+  {
+   "t": 306.25,
+   "text": "Rounding out our repository look is Lumreels, a popular project for automated vertical video creation.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 314.77,
+   "text": "The system takes a simple text prompt and transforms it into a styled ninety-six vertical video in over one hundred distinct aesthetic styles.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 325.52,
+   "text": "Behind the scenes, the AI writes custom HTML, SVG, or WebGL code for each individual scene.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 334.73,
+   "text": "It then renders out a finished MP4 file complete with background music and dual-language voiceovers.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 343.05,
+   "text": "Developers and content creators can hook into the system using command-line tools or REST APIs for automated workflows.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 353.1,
+   "text": "It is a brilliant example of code-driven media generation opening up new creative horizons.",
+   "segment": 2,
+   "story": 5
+  },
+  {
+   "t": 363.48,
+   "text": "Finally, let us explore a notable research paper featured on Hugging Face.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 369.45,
+   "text": "The paper introduces LongMemOS, a specialized memory operating system designed for long-horizon AI agents.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 378.88,
+   "text": "Traditional memory pipelines often rely on heavy language models to summarize and rewrite past turns, which introduces high costs and data drift.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 390.23,
+   "text": "LongMemOS takes a different route by utilizing a zero-learned-embedding write path built entirely in Rust.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 398.88,
+   "text": "Incoming user interactions and policy updates are indexed deterministically without invoking expensive extra inference steps.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 408.98,
+   "text": "For developers building complex multi-session design agents, this ensures absolute provenance and consistency.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 417.7,
+   "text": "It is a thoughtful step toward more reliable and efficient autonomous creative assistants.",
+   "segment": 3,
+   "story": 6
+  },
+  {
+   "t": 425.45,
+   "text": "Our second paper highlight is UniGaussianGPT, which tackles the tricky world of 3D generation.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 433.77,
+   "text": "While many modern models rely on diffusion to refine entire scenes at once, this framework uses an autoregressive approach.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 443.6,
+   "text": "It builds composable 3D Gaussian scenes step by step, recognizing semantic content as it grows.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 452.05,
+   "text": "Traditional fitting methods often leave hidden surfaces hollow and lack proper semantic understanding during generation.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 461.12,
+   "text": "UniGaussianGPT solves this by pairing semantic recognition directly with spatial growth from existing elements.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 470.73,
+   "text": "For 3D designers and technical artists, this opens up cleaner, more intentional ways to construct complex digital environments.",
+   "segment": 3,
+   "story": 7
+  },
+  {
+   "t": 483.57,
+   "text": "Take a deep breath, settle into your nodes, and enjoy your creative day.",
+   "segment": 4,
+   "story": -1
+  },
+  {
+   "t": 489.15,
+   "text": "You have been listening to Denoize FM.",
+   "segment": 4,
+   "story": -1
+  }
+ ]
+}
