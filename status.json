@@ -1,0 +1,5 @@
+{
+ "state": "error",
+ "message": "Couldn't make a bulletin: module 'torch.jit' has no attribute 'script'",
+ "updated": "2026-12-18T06:30:05+00:00"
+}

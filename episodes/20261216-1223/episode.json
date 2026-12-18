@@ -1,0 +1,233 @@
+{
+ "id": "20261216-1223",
+ "created": "2026-12-16T12:23:01+00:00",
+ "title": "Wednesday 4 PM",
+ "duration": 198.35,
+ "audio": "episodes/20261216-1223/voice.m4a",
+ "segments": [
+  {
+   "id": "headlines",
+   "title": "Headlines",
+   "color": "#F5C842",
+   "focus": "The biggest creative generative-AI news: image, video, 3D, audio and design tools.",
+   "start": 14.57
+  },
+  {
+   "id": "comfy",
+   "title": "Comfy Corner",
+   "color": "#A98BFF",
+   "focus": "ComfyUI and node-based workflows: releases, new custom nodes, workflows people are sharing.",
+   "start": 58.85
+  },
+  {
+   "id": "repos",
+   "title": "Trending Repos",
+   "color": "#FF7A59",
+   "focus": "Fast-rising new GitHub projects for creative AI.",
+   "start": 100.15
+  },
+  {
+   "id": "hf",
+   "title": "Hugging Face Picks",
+   "color": "#5EB8FF",
+   "focus": "Trending models and Spaces on Hugging Face, plus one interesting paper explained simply.",
+   "start": 140.82
+  }
+ ],
+ "stories": [
+  {
+   "segment": 0,
+   "headline": "Canva Relaunches Dream Lab for AI Video Generation",
+   "takeaway": "Canva relauches Dream Lab",
+   "summary": "Canva updates Dream Lab for AI video generation.",
+   "source": "PetaPixel",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTDlETEphMWlJcFVUdGtjZkIxMVVHQUFvMTZnLXRhZmZsc1hjYktjaUpzTTM1Szg2UGVqaC1WbGMyX3QycFYxZEFkdFpoc2R1RmZTYWtWWlRYNG9pNmpIdU1fbERnamZacXBMLUNTU0NadEY3dzhQS09TZm0tajdySkkzZllSc2lpcnl0dg?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 14.57
+  },
+  {
+   "segment": 1,
+   "headline": "Kling 4.5 Preview makes 45-second AI videos with sound and a cheaper 480p Draft Mode: who can use it",
+   "takeaway": "Kling 4.5 preview draft mode",
+   "summary": "Kling 4.5 preview brings cheaper 480p draft mode.",
+   "source": "OpenTools",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaGRoNDBURTZsSFFoZlRWeDJsNmhIT21JRWJ2enRnMXVxSXRxZWhKak94Mzh3Z01oR1NISHdVc2lyZDNxTnhvRnhTQjJGaVNfOHRfRjFnQ2FkTlVtdFBIS2wyc1ZKUGVpelFOZ25SUDZzcFV6TjZIOWdnRUFEQU8tYk1CeWt4YnpvRUN2WC0xaVQyeUNDODlhVzVvVFVvcGlsdzNXZzZR?oc=5",
+   "picture": null,
+   "label": "follow_up",
+   "start": 58.85
+  },
+  {
+   "segment": 2,
+   "headline": "kunchenguid/reav (254 stars)",
+   "takeaway": "Reav reverse engineers video",
+   "summary": "Reav is an agent skill that reverse engineers videos.",
+   "source": "GitHub",
+   "link": "https://github.com/kunchenguid/reav",
+   "picture": {
+    "kind": "video",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261216-1223/pic2.mp4"
+   },
+   "label": null,
+   "start": 100.15
+  },
+  {
+   "segment": 3,
+   "headline": "Fish Audio Automatic Turn Detection Technical Report",
+   "takeaway": "Fish Audio turn detection",
+   "summary": "Fish Audio introduces automatic turn detection for voice agents.",
+   "source": "Hugging Face Papers",
+   "link": "https://huggingface.co/papers/2612.21921",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face Papers",
+    "type": "demo",
+    "url": "episodes/20261216-1223/pic3.jpg"
+   },
+   "label": null,
+   "start": 140.82
+  }
+ ],
+ "lines": [
+  {
+   "t": 1.5,
+   "text": "Welcome back to Denoize FM, your calm corner for creative AI.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 7.17,
+   "text": "Settle in as we drift through this Wednesday afternoon.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 14.57,
+   "text": "As we settle into the afternoon, let us touch on some fresh developments in design suites.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 21.5,
+   "text": "Canva has just relaunched its Dream Lab tool with a heavy focus on advanced generative video generation.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 29.77,
+   "text": "For digital creators who rely on fast iterations and mixed media workflows, this update brings fresh possibilities.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 39.0,
+   "text": "It works by integrating multiple underlying video models right into the familiar Canva interface.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 46.52,
+   "text": "This matters because it lets you prototype social video content and motion elements without leaving your layout canvas.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 58.85,
+   "text": "Moving over to our node workflows and video generation updates, the Kling 4.5 preview has caught our eye today.",
+   "segment": 1,
+   "story": 1
+  },
+  {
+   "t": 68.03,
+   "text": "It introduces a clever draft mode running at four eighty p, alongside native sound generation for clips up to forty-five seconds long.",
+   "segment": 1,
+   "story": 1
+  },
+  {
+   "t": 78.33,
+   "text": "Under the hood, this mode optimizes token usage and diffusion steps so you can test motion paths cheaply before committing to a final render.",
+   "segment": 1,
+   "story": 1
+  },
+  {
+   "t": 89.2,
+   "text": "For node graph artists working on tight rendering budgets, this draft option saves precious compute time.",
+   "segment": 1,
+   "story": 1
+  },
+  {
+   "t": 100.15,
+   "text": "Let us take a quiet look at what developers are pushing to GitHub this week.",
+   "segment": 2,
+   "story": 2
+  },
+  {
+   "t": 105.45,
+   "text": "A new agent skill called Reav has appeared, designed to reverse engineer any reference video you feed it.",
+   "segment": 2,
+   "story": 2
+  },
+  {
+   "t": 113.47,
+   "text": "It breaks down the hook, pacing, camera movement, text, and sound with precise timecoded evidence.",
+   "segment": 2,
+   "story": 2
+  },
+  {
+   "t": 121.35,
+   "text": "Then, it writes a practical recipe so you can recreate a similar style in your own pipeline.",
+   "segment": 2,
+   "story": 2
+  },
+  {
+   "t": 128.5,
+   "text": "This is a wonderful companion tool for editors and motion designers who want to analyze pacing without manual guesswork.",
+   "segment": 2,
+   "story": 2
+  },
+  {
+   "t": 140.82,
+   "text": "Over on Hugging Face papers, researchers have shared an intriguing look at conversational timing.",
+   "segment": 3,
+   "story": 3
+  },
+  {
+   "t": 147.95,
+   "text": "The team behind Fish Audio introduced an automatic turn detection report for natural spoken interactions.",
+   "segment": 3,
+   "story": 3
+  },
+  {
+   "t": 156.38,
+   "text": "It tackles the subtle problem of knowing precisely when a voice agent should speak, wait, or yield the floor during a conversation.",
+   "segment": 3,
+   "story": 3
+  },
+  {
+   "t": 166.0,
+   "text": "It uses semantics and prosody to trigger speculative reply drafting after complete thoughts while gracefully ignoring mid-sentence pauses.",
+   "segment": 3,
+   "story": 3
+  },
+  {
+   "t": 176.53,
+   "text": "For anyone building interactive voice characters, this open weight model drops right into modular pipelines.",
+   "segment": 3,
+   "story": 3
+  },
+  {
+   "t": 187.7,
+   "text": "You are listening to Denoize FM.",
+   "segment": 4,
+   "story": -1
+  },
+  {
+   "t": 190.95,
+   "text": "Take a deep breath, keep creating, and enjoy the rest of your Wednesday.",
+   "segment": 4,
+   "story": -1
+  }
+ ]
+}

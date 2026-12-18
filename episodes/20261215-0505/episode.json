@@ -1,0 +1,664 @@
+{
+ "id": "20261215-0505",
+ "created": "2026-12-15T05:05:27+00:00",
+ "title": "Tuesday 9 AM",
+ "duration": 668.9,
+ "audio": "episodes/20261215-0505/voice.m4a",
+ "segments": [
+  {
+   "id": "headlines",
+   "title": "Headlines",
+   "color": "#F5C842",
+   "focus": "The biggest creative generative-AI news: image, video, 3D, audio and design tools.",
+   "start": 15.85
+  },
+  {
+   "id": "comfy",
+   "title": "Comfy Corner",
+   "color": "#A98BFF",
+   "focus": "ComfyUI and node-based workflows: releases, new custom nodes, workflows people are sharing.",
+   "start": 178.95
+  },
+  {
+   "id": "repos",
+   "title": "Trending Repos",
+   "color": "#FF7A59",
+   "focus": "Fast-rising new GitHub projects for creative AI.",
+   "start": 338.0
+  },
+  {
+   "id": "hf",
+   "title": "Hugging Face Picks",
+   "color": "#5EB8FF",
+   "focus": "Trending models and Spaces on Hugging Face, plus one interesting paper explained simply.",
+   "start": 491.85
+  }
+ ],
+ "stories": [
+  {
+   "segment": 0,
+   "headline": "PixVerse Unveils V7: Frontier AI Video Model With Greater Speed, Precision, and Lower Cost",
+   "takeaway": "PixVerse v7 drops video costs",
+   "summary": "PixVerse V7 brings faster, cheaper, and more precise frontier AI video generation.",
+   "source": "StreetInsider",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNSXZJdDNXZGhwOXV6U0pCdHBPc2lGYnB6b2ZtNkhFWGZKcFhDMXJxR2lqRHctazV0MjZLNUtMYlFldWFQSExVWVVhWWFfcVlXZkZ4bjh2d01XMW9IdWc1YzhpMV8wbUpzVWpsX1l4aW1vQUQ5QnRTeTJUOWctZmNDTDgxVFNsTkZlWkUyM05ubDkzX0VJVmh5N0FBVVZGTFdUWUt4eWVlOEFOUERxNTVubzNldExMZTMtVWFGQk9Ubkd5ZFE1YWpRWldiTnN6NUxzTVFnV2RnMUlDN192ZDhjazBpUUt3UFdTRVE?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 15.85
+  },
+  {
+   "segment": 0,
+   "headline": "ElevenLabs Ships Dubbing v2.5, Says It Can Sing in 90+ Languages",
+   "takeaway": "ElevenLabs dubbing sings in 90 languages",
+   "summary": "ElevenLabs Dubbing v2.5 can now sing across more than ninety languages.",
+   "source": "AI Weekly",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMWRpOTladjBuWkk2eFc0RDJMSVQwYWJJbE45WFB0ZDZmLU5Da3ZuN2gtdWdUbXF2cTdsRkdoNVpyRmFoa2xNeEZ6anlSWm9XMXhURklOMHRLRWhuX2dnTS1MWF9tWGh5eElib1BzcE44N1dPRzNJb093RlJISUFFTTMzbkV1aVJMRXRoWUpVQlRHdw?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 70.4
+  },
+  {
+   "segment": 0,
+   "headline": "Kling launches 4.5 Preview with 45-second videos and lower-cost Draft Mode",
+   "takeaway": "Kling 4.5 preview introduces draft mode",
+   "summary": "Kling launches version 4.5 preview featuring forty-five second videos and draft mode.",
+   "source": "TechNode",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQX0FwTDdtd0JNQXNHWE53QTdZTHRrNm4ybW9YUE01bE1wYjBVSGpkY1FKZHlWVDJMcHZWb3piVzl5WHE0VU5rMG12YnlhY3NROWpjRTZoYWFSbUhtcVhvRXpuMDdGRElfcmZmcXgtbEVuZEpGNFNSeVZYaUZETmpVZUFzUzhsVlA1TUVJWnc1ajQ4YzQxeGZOSmRJMDZnXzhTSHA0RndKeEhnQkU?oc=5",
+   "picture": null,
+   "label": null,
+   "start": 122.67
+  },
+  {
+   "segment": 1,
+   "headline": "v0.49.0",
+   "takeaway": "ComfyUI 0.49.0 adds seamless tiling",
+   "summary": "ComfyUI version 0.49.0 introduces seamless tiling nodes and expanded spark attention.",
+   "source": "github.com",
+   "link": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
+   "picture": null,
+   "label": null,
+   "start": 178.95
+  },
+  {
+   "segment": 1,
+   "headline": "v0.48.0",
+   "takeaway": "ComfyUI 0.48.0 brings Ideogram 4.6",
+   "summary": "ComfyUI version 0.48.0 integrates Ideogram 4.6 and model sparse attention.",
+   "source": "github.com",
+   "link": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+   "picture": {
+    "kind": "image",
+    "credit": "Photo: Marc_Smith, CC BY 2.0",
+    "type": "openverse",
+    "url": "episodes/20261215-0505/pic4.jpg"
+   },
+   "label": "repeat",
+   "start": 230.07
+  },
+  {
+   "segment": 1,
+   "headline": "From Photo to Detailed Mesh: Direct3D-V3 Complements TRELLIS.2 and Pixal3D in ComfyUI",
+   "takeaway": "Direct3D-V3 joins ComfyUI 3D pipeline",
+   "summary": "Direct3D-V3 brings detailed mesh generation to ComfyUI alongside Trellis and Pixal3D.",
+   "source": "3Druck.com",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNRkF1VnZ1bkZFOVVYSlhLOFlDY1FHN19EZnBaVnYxNjJXR3VzRkdnNUNOMTcwTEtUQ0JELVdGX0JEVFllMGM5OTdyTWQyeTNqU21OcW1QeEFDR29nRHdtbGJvUl9RMDlma2pkSWxXUWl1TWMzandKMG55Y1M0aFZ4NnJMNU01Z3JlN0lUY3ZMQzRYSko1YTMwQ01XbXA0VWJJbUNqeDQ2TkpIR0hUQS1vU0w0aGpzdE1tZXB0UTUzRXJRdFFo?oc=5",
+   "picture": null,
+   "label": "repeat",
+   "start": 282.57
+  },
+  {
+   "segment": 2,
+   "headline": "onuncapca1973/patchmind-free-api-for-blender (717 stars)",
+   "takeaway": "Patchmind brings free AI to Blender",
+   "summary": "Patchmind provides a free, selection-based AI editing tool for Blender without API keys.",
+   "source": "GitHub",
+   "link": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261215-0505/pic6.jpg"
+   },
+   "label": "repeat",
+   "start": 338.0
+  },
+  {
+   "segment": 2,
+   "headline": "synvia-corp/Open-Higgsfield (297 stars)",
+   "takeaway": "Open-Higgsfield offers self-hosted studio",
+   "summary": "Open-Higgsfield provides an open-source alternative for managing hundreds of media models.",
+   "source": "GitHub",
+   "link": "https://github.com/synvia-corp/Open-Higgsfield",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261215-0505/pic7.jpg"
+   },
+   "label": "repeat",
+   "start": 386.8
+  },
+  {
+   "segment": 2,
+   "headline": "BinCVER/nostos (163 stars)",
+   "takeaway": "Nostos introduces persistent 3D worlds",
+   "summary": "Nostos offers an interactive AI world model with persistent three-dimensional scene memory.",
+   "source": "GitHub",
+   "link": "https://github.com/BinCVER/nostos",
+   "picture": {
+    "kind": "video",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261215-0505/pic8.mp4"
+   },
+   "label": "repeat",
+   "start": 439.57
+  },
+  {
+   "segment": 3,
+   "headline": "Flux Learns to Write",
+   "takeaway": "Flux learns to write with MM-DiTs",
+   "summary": "Research paper shows how multimodal diffusion transformers improve text-image joint reasoning.",
+   "source": "Hugging Face Papers",
+   "link": "https://huggingface.co/papers/2612.06439",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face Papers",
+    "type": "demo",
+    "url": "episodes/20261215-0505/pic9.jpg"
+   },
+   "label": null,
+   "start": 491.85
+  },
+  {
+   "segment": 3,
+   "headline": "Hierarchical Reinforcement Learning with Temporally-extended Latent Action World Models",
+   "takeaway": "Te-LAWM solves long horizon tasks",
+   "summary": "New hierarchical world model paper reduces error compounding in long-horizon reinforcement learning.",
+   "source": "Hugging Face Papers",
+   "link": "https://huggingface.co/papers/2612.20272",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face Papers",
+    "type": "demo",
+    "url": "episodes/20261215-0505/pic10.jpg"
+   },
+   "label": null,
+   "start": 544.98
+  },
+  {
+   "segment": 3,
+   "headline": "Irodori-TTS v5 Technical Report",
+   "takeaway": "Irodori-TTS v5 brings flexible Japanese speech",
+   "summary": "Irodori-TTS v5 technical report outlines an open Japanese speech model with zero-shot cloning.",
+   "source": "Hugging Face Papers",
+   "link": "https://huggingface.co/papers/2612.20156",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face Papers",
+    "type": "demo",
+    "url": "episodes/20261215-0505/pic11.jpg"
+   },
+   "label": null,
+   "start": 601.38
+  }
+ ],
+ "lines": [
+  {
+   "t": 1.5,
+   "text": "Good morning, friends. Tuesday, the fifteenth of December.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 6.53,
+   "text": "Settle in with your coffee as we explore the quiet corners of generative AI.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 15.85,
+   "text": "Moving over to our top headlines for the morning, PixVerse has just unveiled version seven of their frontier video model.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 24.55,
+   "text": "This new release brings significantly greater generation speed, higher visual precision, and lower operating costs for creators.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 34.35,
+   "text": "Under the hood, it refines motion dynamics and prompt adherence to reduce failed attempts and wasted renders.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 42.75,
+   "text": "For designers working in motion graphics, cheaper and faster generation means you can iterate through storyboard concepts much more freely.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 52.95,
+   "text": "It lowers the barrier to producing high fidelity narrative video without breaking your production budget.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 60.73,
+   "text": "Let us take a moment to appreciate how quickly video generation tools are maturing into reliable studio assets.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 70.4,
+   "text": "Next up in our headlines, ElevenLabs has officially shipped Dubbing version two point five with an impressive new capability.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 79.45,
+   "text": "The system is now engineered to sing across more than ninety different languages while preserving the original vocalist's timbre.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 88.4,
+   "text": "It works by analyzing pitch, rhythm, and acoustic texture to map vocal characteristics onto localized vocal tracks.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 97.72,
+   "text": "For creative professionals working on global media projects, this opens up fascinating avenues for localized musical content.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 107.42,
+   "text": "You can adapt character songs and promotional jingles for international audiences without losing emotional resonance.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 116.3,
+   "text": "It is a lovely step forward for truly borderless audio production.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 122.67,
+   "text": "Also making waves in today's headlines, Kling has launched its four point five preview featuring extended forty-five second video outputs.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 133.35,
+   "text": "Along with the longer duration, they introduced a lower cost Draft Mode to help creators block out scenes quickly.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 141.82,
+   "text": "The underlying architecture optimizes temporal consistency so characters and environments remain stable over longer spans.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 152.0,
+   "text": "In practice, this lets you generate complete narrative sequences rather than isolated five-second clips.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 160.38,
+   "text": "For digital artists building cinematic shorts, it drastically reduces the friction of managing continuity across multiple prompts.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 170.07,
+   "text": "It feels like a very practical upgrade for daily video pipeline work.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 178.95,
+   "text": "Turning now to Comfy Corner, version zero point forty-nine point zero has landed with some wonderful node additions.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 187.88,
+   "text": "The highlight here is the new seamless tiling and VAE tiling nodes that work across a wide variety of modern models.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 197.35,
+   "text": "These nodes calculate edge continuity automatically to let you generate repeatable textures without visible seams.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 206.78,
+   "text": "Under the hood, it also extends spark attention support to older hardware like twenty-series GPUs.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 214.53,
+   "text": "For texture artists and environment designers working in node graphs, this makes pattern creation effortless.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 222.53,
+   "text": "It is a wonderful quality of life update that keeps older hardware running efficiently.",
+   "segment": 1,
+   "story": 3
+  },
+  {
+   "t": 230.07,
+   "text": "Continuing in Comfy Corner, version zero point forty-eight point zero brought native integration for Ideogram four point six.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 239.68,
+   "text": "It also introduces a model sparse attention node that works smoothly on both Nvidia and AMD hardware.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 248.43,
+   "text": "This mechanism selectively activates parts of the network to speed up inference times without degrading image quality.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 257.27,
+   "text": "Creators can now pipe advanced text rendering and layout features directly into their custom diffusion graphs.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 265.7,
+   "text": "For anyone building complex UI design pipelines, having Ideogram's typography tools inside ComfyUI is a game changer.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 275.95,
+   "text": "It bridges the gap between layout precision and node flexibility.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 282.57,
+   "text": "Rounding out our Comfy Corner updates, Direct3D-V3 has arrived to complement Trellis point two and Pixal3D in node pipelines.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 293.52,
+   "text": "This tool translates single-photo inputs into detailed three-dimensional meshes directly within your local graph.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 302.23,
+   "text": "It operates by predicting depth and surface geometry simultaneously to reconstruct clean topology from flat images.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 311.75,
+   "text": "For three-dimensional designers and asset creators, this means faster prototyping from concept art to textured models.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 321.0,
+   "text": "You can turn 2D character sheets into sculptable assets without leaving your familiar node environment.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 329.05,
+   "text": "It is a deeply satisfying addition to local three-dimensional workflows.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 338.0,
+   "text": "Let us take a look at what is trending on GitHub this morning with some fascinating repository discoveries.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 345.75,
+   "text": "First up is Patchmind, a tool that brings localized AI editing directly inside Blender.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 353.2,
+   "text": "It lets you draw a region, pick faces, or select an object to retexture, restyle, or sculpt it locally.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 361.55,
+   "text": "The system processes only your selected mesh area, leaving the rest of your scene untouched and requiring no API keys.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 370.88,
+   "text": "For 3D artists, this means you can iterate on specific parts of a character or environment contextually.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 379.45,
+   "text": "It feels like having an intelligent sculpting assistant right inside your viewport.",
+   "segment": 2,
+   "story": 6
+  },
+  {
+   "t": 386.8,
+   "text": "Another repository gaining traction is Open-Higgsfield, an open-source alternative offering a unified media studio for creators.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 397.07,
+   "text": "It aggregates over two hundred and forty models including Seedance, Kling, Veo, and Flux into a single self-hosted platform.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 406.95,
+   "text": "It works by providing a modular workspace with agents and CLI support so you can run pipelines on your own hardware.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 415.68,
+   "text": "For creative directors who want privacy and control over their entire generation stack, this is an incredible resource.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 424.82,
+   "text": "You can orchestrate image, video, and audio tasks under one roof without relying on closed cloud services.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 433.7,
+   "text": "It is a powerful embodiment of open-source creative freedom.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 439.57,
+   "text": "Finally in our repository round-up, we have Nostos, an interactive AI world model with persistent three-dimensional scene memory.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 449.57,
+   "text": "It allows you to explore generative environments, leave them, and return later while background actors continue moving naturally.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 459.23,
+   "text": "The project runs locally as a playable application on a single Windows eleven GPU with open weights.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 467.75,
+   "text": "For world builders and game designers, this offers a tantalizing glimpse into persistent generative spaces.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 475.85,
+   "text": "Instead of stateless single shots, you get a continuous world that remembers its own layout.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 483.07,
+   "text": "It is a brilliant technical achievement for interactive narrative design.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 491.85,
+   "text": "Over on Hugging Face, let us examine an insightful new research paper titled Flux Learns to Write.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 499.77,
+   "text": "The paper explores how multimodal diffusion transformers jointly attend to image and text tokens during generation.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 508.95,
+   "text": "This approach introduces image-to-text feedback loops and implicit visually grounded semantics for better coherence.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 517.42,
+   "text": "Instead of just painting pixels, the model develops a deeper understanding of how textual elements relate to visual layouts.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 526.5,
+   "text": "For creative developers building custom pipelines, this explains why newer architectures handle typography and complex prompts so accurately.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 537.17,
+   "text": "It represents a mature step toward truly unified visual and textual understanding.",
+   "segment": 3,
+   "story": 9
+  },
+  {
+   "t": 544.98,
+   "text": "Another noteworthy paper on Hugging Face is titled Hierarchical Reinforcement Learning with Temporally-extended Latent Action World Models.",
+   "segment": 3,
+   "story": 10
+  },
+  {
+   "t": 555.58,
+   "text": "World models often struggle with long-horizon tasks because prediction errors compound over time as steps accumulate.",
+   "segment": 3,
+   "story": 10
+  },
+  {
+   "t": 564.8,
+   "text": "This paper proposes a temporally-extended latent action framework that uses fewer consecutive predictions by generating abstract subgoals.",
+   "segment": 3,
+   "story": 10
+  },
+  {
+   "t": 575.55,
+   "text": "By breaking long sequences into manageable temporal chunks, the system maintains stability and planning accuracy.",
+   "segment": 3,
+   "story": 10
+  },
+  {
+   "t": 584.38,
+   "text": "For developers working on interactive agents and simulation environments, this offers a robust way to handle complex task chains.",
+   "segment": 3,
+   "story": 10
+  },
+  {
+   "t": 594.05,
+   "text": "It is a thoughtful approach to keeping generative simulations stable over time.",
+   "segment": 3,
+   "story": 10
+  },
+  {
+   "t": 601.38,
+   "text": "Rounding out our Hugging Face picks, the technical report for Irodori-TTS v5 introduces an impressive open Japanese text-to-speech model.",
+   "segment": 3,
+   "story": 11
+  },
+  {
+   "t": 612.75,
+   "text": "Built using a diffusion transformer trained with flow matching, it generates continuous latents for audio VAEs.",
+   "segment": 3,
+   "story": 11
+  },
+  {
+   "t": 621.62,
+   "text": "A single model supports zero-shot voice cloning from short audio samples alongside free-form style and voice design descriptions.",
+   "segment": 3,
+   "story": 11
+  },
+  {
+   "t": 632.0,
+   "text": "For sound designers and multimedia producers working with Japanese dialogue, it provides incredible emotional nuance and local control tags.",
+   "segment": 3,
+   "story": 11
+  },
+  {
+   "t": 643.02,
+   "text": "You can shape delivery styles directly through text prompts and reference audio clips.",
+   "segment": 3,
+   "story": 11
+  },
+  {
+   "t": 649.38,
+   "text": "It is a wonderful tool for expressive audio storytelling.",
+   "segment": 3,
+   "story": 11
+  },
+  {
+   "t": 657.23,
+   "text": "Take a gentle breath, enjoy your Tuesday morning, and let your creativity flow at its own pace.",
+   "segment": 4,
+   "story": -1
+  },
+  {
+   "t": 664.52,
+   "text": "Until next time.",
+   "segment": 4,
+   "story": -1
+  }
+ ]
+}

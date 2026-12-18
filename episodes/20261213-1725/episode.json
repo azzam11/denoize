@@ -1,0 +1,662 @@
+{
+ "id": "20261213-1725",
+ "created": "2026-12-13T17:25:48+00:00",
+ "title": "Sunday 9 PM",
+ "duration": 906.3,
+ "audio": "episodes/20261213-1725/voice.m4a",
+ "segments": [
+  {
+   "id": "headlines",
+   "title": "Headlines",
+   "color": "#F5C842",
+   "focus": "The biggest creative generative-AI news: image, video, 3D, audio and design tools.",
+   "start": 41.1
+  },
+  {
+   "id": "repos",
+   "title": "Trending Repos",
+   "color": "#FF7A59",
+   "focus": "Fast-rising new GitHub projects for creative AI.",
+   "start": 373.43
+  },
+  {
+   "id": "hf",
+   "title": "Hugging Face Picks",
+   "color": "#5EB8FF",
+   "focus": "Trending models and Spaces on Hugging Face, plus one interesting paper explained simply.",
+   "start": 622.6
+  }
+ ],
+ "stories": [
+  {
+   "segment": 0,
+   "headline": "Retry tax: the real economics of cheap Chinese AI video generators",
+   "takeaway": "Hidden costs behind cheap AI video",
+   "summary": "Low generation prices in AI video often mask the hidden financial cost of repeated re-rolls.",
+   "source": "South China Morning Post",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcThKZmpTMFppS1ZFR0N3a3dkSGlzN1Vha2ppMDNLM0Nqem5UbGh3MmdMM19WcFBlYXY2YmNzMlVaZFEyVmJ4SXFsZnBBWkZLcTJKUE1HY2VDUDVSVmJ4MnViX3A5UGV3c1Zuay1FY0JpV2FZRG9lRnBldDF5Unh5ZmtURlJhdjdmZlpid2NGUG9NU3V6ajd4d1ZDTUYxdTVYYWJ2WTVMNUhyZk9JaUhaanE0SWFUbjNZVEJWVnRaTdIBvwFBVV95cUxPdGYxaDk0X05QY1N3R2U1M0p5R1JQa3JhcUthVDhselVYODBIY2RISXpEX21NNnFHN1VuOUszX0hmXzVHZlhZNHU2Yy1POWNDZzRTVDcyb2x0YTRkaS1tZXVjQzExanIycWZXUkItdC1QVTMzanNtbWxFZE1VTUw2aTVFcDB2b3VtZFZIOFAtMTZ6V0huVUxoeXVrYmc2RHBzWm9JbkhQeUtkUXZDakdRNl9OY3pYNXJJS2NpUjk1QQ?oc=5",
+   "picture": {
+    "kind": "image",
+    "credit": "Photo: gordontarpley, CC BY 2.0",
+    "type": "openverse",
+    "url": "episodes/20261213-1725/pic0.jpg"
+   },
+   "label": null,
+   "start": 41.1
+  },
+  {
+   "segment": 0,
+   "headline": "Hue.AI Launches a Creative Studio Built Around Competing AI Models",
+   "takeaway": "Studio pits models against one another",
+   "summary": "Hue AI launches a creative platform that lets designers run competing models side by side.",
+   "source": "TechBullion",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMmlybzFsRGtDcnBWdmNKZzFWaGMxUkJKODFJaVp5OVkyemQtS3FmX2M5LXpyRDB4QTAwWnVWMTlpRWZjSkN5bVR6TFppb3oxX1psSzQ1ZkVwTEdmcUlOb0NHRktUOEJMU3hrTUphdFVtUVZVZ3d3d3k2d3EyeTM1N09MaDZOMUQxakVzTG5fYlJHMnotWVE?oc=5",
+   "picture": {
+    "kind": "image",
+    "credit": "Photo: John Loo, CC BY 2.0",
+    "type": "openverse",
+    "url": "episodes/20261213-1725/pic1.jpg"
+   },
+   "label": null,
+   "start": 124.62
+  },
+  {
+   "segment": 0,
+   "headline": "Google's Nano Banana 3 Brings Surgical AI Editing to Images",
+   "takeaway": "Surgical image editing with Nano Banana",
+   "summary": "Google introduces Nano Banana three to deliver precise localized edits on visual assets.",
+   "source": "The Tech Buzz",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOa1gtLUZla3dxWkNWdzlqTWJKT191cV90VVpSNVp1VTlmdmxacUFBcks4VTZKSlNOczNTdXNnTDBrNVExcGdWVjIycGloZGM4S3BURGF5dy14YmVWRWgwYlc5dDZBbnlHQ2Y1RnFzX1BTRE9KSDVya215bnNtSXRDYm9aMWdSbFpHeGxiSGtaU0UxNnJBMDg4?oc=5",
+   "picture": {
+    "kind": "image",
+    "credit": "Photo: Lenny K Photography, CC BY 2.0",
+    "type": "openverse",
+    "url": "episodes/20261213-1725/pic2.jpg"
+   },
+   "label": null,
+   "start": 207.12
+  },
+  {
+   "segment": 0,
+   "headline": "Adobe Is “the Poster Child of AI Disruption” as Software Sinks, per CNBC’s Oliver Renick. Salesforce Wears the Same Label",
+   "takeaway": "Software giants confront AI disruption wave",
+   "summary": "Analysts point to legacy software stalwarts like Adobe as bellwethers of ongoing AI disruption.",
+   "source": "TIKR.com",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOX2lXX3Nuc2Q3ZlY5S3FvRXhTOUUteE5wMVpZcERHT0FjWkZCM1h3Y2xMU1Z6SkFsMkpsVFZuSzYzakdIN0YxT3MyVldIdXlNOW02TVMxdzJITjdReXAwcWk3VUlIZHNKVnJJS3Z0MktKZF9LLXU0QXZmLW9hUUtjUXhXcVF2OURIVmFDUFlCYzRJRzlmT0t6SmMxQ1c2RUE0UnZCQ3NNYVhoTndkRHUxRjRUUU80T3N0NWprZVExZXo2cmdQdHlCZTF0dkc4UWN5eERVU2RTS19GeGdvWEtxbG92WGRoc25hQzZv?oc=5",
+   "picture": {
+    "kind": "image",
+    "credit": "Photo: - Oliver Waters -, CC BY-NC 2.0",
+    "type": "openverse",
+    "url": "episodes/20261213-1725/pic3.jpg"
+   },
+   "label": null,
+   "start": 286.82
+  },
+  {
+   "segment": 1,
+   "headline": "BinCVER/nostos (131 stars)",
+   "takeaway": "Interactive world model with scene memory",
+   "summary": "Nostos provides an open-weight world model that keeps dynamic scenes consistent as you explore.",
+   "source": "GitHub",
+   "link": "https://github.com/BinCVER/nostos",
+   "picture": {
+    "kind": "video",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261213-1725/pic4.mp4"
+   },
+   "label": null,
+   "start": 373.43
+  },
+  {
+   "segment": 1,
+   "headline": "zonabike2hweb-design/hunyuan3d-2-webui (80 stars)",
+   "takeaway": "Browser workflow for Hunyuan 3D two",
+   "summary": "A dedicated web interface simplifies generating three-dimensional assets with Hunyuan 3D two.",
+   "source": "GitHub",
+   "link": "https://github.com/zonabike2hweb-design/hunyuan3d-2-webui",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261213-1725/pic5.jpg"
+   },
+   "label": null,
+   "start": 454.0
+  },
+  {
+   "segment": 1,
+   "headline": "PrivateInverter/ComfyUI (197 stars)",
+   "takeaway": "Fully local ComfyUI graph for Windows",
+   "summary": "PrivateInverter releases a fast, self-contained Windows environment for diffusion graph pipelines.",
+   "source": "GitHub",
+   "link": "https://github.com/PrivateInverter/ComfyUI",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from GitHub",
+    "type": "demo",
+    "url": "episodes/20261213-1725/pic6.jpg"
+   },
+   "label": null,
+   "start": 536.1
+  },
+  {
+   "segment": 2,
+   "headline": "ACE-Music/ACE-Music-V1-Flash (text-to-audio, 530 likes)",
+   "takeaway": "Rapid text to audio with ACE Music Flash",
+   "summary": "ACE Music V1 Flash arrives on Hugging Face to deliver fast, responsive text-to-audio synthesis.",
+   "source": "Hugging Face",
+   "link": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face",
+    "type": "demo",
+    "url": "episodes/20261213-1725/pic7.jpg"
+   },
+   "label": null,
+   "start": 622.6
+  },
+  {
+   "segment": 2,
+   "headline": "hf-Asdqqq/wan2-2-i2v-v3 (402 likes)",
+   "takeaway": "Wan two point two image to video model",
+   "summary": "A newly uploaded checkpoint for Wan two point two refines community image-to-video motion control.",
+   "source": "Hugging Face",
+   "link": "https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face",
+    "type": "demo",
+    "url": "episodes/20261213-1725/pic8.jpg"
+   },
+   "label": null,
+   "start": 697.98
+  },
+  {
+   "segment": 2,
+   "headline": "TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation",
+   "takeaway": "Instant artistic styling for 3D avatars",
+   "summary": "TokenBrush stylizes photorealistic 3D Gaussian avatars in a single forward pass without optimization.",
+   "source": "Hugging Face Papers",
+   "link": "https://huggingface.co/papers/2612.13194",
+   "picture": {
+    "kind": "image",
+    "credit": "Demo from Hugging Face Papers",
+    "type": "demo",
+    "url": "episodes/20261213-1725/pic9.jpg"
+   },
+   "label": null,
+   "start": 780.17
+  }
+ ],
+ "lines": [
+  {
+   "t": 1.5,
+   "text": "Good evening, and a warm welcome to Denoize FM.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 6.0,
+   "text": "It is Sunday, the thirteenth of December, and as the quiet of the night settles over your studio, it is time to set aside the deadlines, let your viewport breathe, and tune into the subtle rhythms of creative intelligence.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 21.02,
+   "text": "Whether you are running complex ComfyUI graphs, fine-tuning vector components in Figma, or simply letting a render queue simmer peacefully in the background, we are here to keep you company with an unhurried look at the ideas shaping our craft tonight.",
+   "segment": -1,
+   "story": -1
+  },
+  {
+   "t": 41.1,
+   "text": "Welcome back to the late hours on Denoize FM, where we begin our evening looking at the real balance sheet behind modern generative video.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 51.7,
+   "text": "A recent analysis from the South China Morning Post examines what industry observers are calling the retry tax in low-cost Chinese artificial intelligence video generators.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 64.83,
+   "text": "On paper, these platforms advertise astonishingly low sticker prices per generation, making high-end moving picture synthesis look almost negligible in cost.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 76.95,
+   "text": "In practice, creative directors and prompt artists find that getting an exact camera motion, proper character anatomy, or coherent lighting often requires dozens of failed attempts.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 90.92,
+   "text": "Each throw of the dice chips away at production credits, quietly multiplying the effective price of every usable five-second clip.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 101.03,
+   "text": "When you factor in the labor time spent sorting through discarded renders, the apparent price advantage over more deterministic tools begins to evaporate.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 112.08,
+   "text": "For design teams structuring project budgets, this reality underscores that reliability and consistency are far more valuable than cheap raw tokens.",
+   "segment": 0,
+   "story": 0
+  },
+  {
+   "t": 124.62,
+   "text": "Moving across the creative technology landscape, a new workspace called Hue AI is stepping into the spotlight with a distinct approach to multi-model generation.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 136.32,
+   "text": "The platform launches an integrated studio intentionally designed around competing artificial intelligence engines operating under a unified roof.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 147.3,
+   "text": "Rather than forcing artists to lock themselves into a single generative ecosystem, the system orchestrates parallel outputs from rival models simultaneously.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 158.97,
+   "text": "You can send your creative brief across diverse neural architectures at once, comparing rendering styles, prompt fidelity, and aesthetic nuances side by side.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 170.88,
+   "text": "This competitive framework lets creators quickly cherry-pick the strongest elements from each underlying model without juggling separate subscriptions or disparate interfaces.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 183.2,
+   "text": "It fundamentally acknowledges that no single foundation model excels at every aesthetic task, from photorealism to abstract stylization.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 194.5,
+   "text": "For production artists managing complex client deliveries, this kind of unified arena streamlines the iterative process into a single, cohesive canvas.",
+   "segment": 0,
+   "story": 1
+  },
+  {
+   "t": 207.12,
+   "text": "Turning our attention to precise visual manipulation, Google has introduced a new image editing tool dubbed Nano Banana Three.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 217.12,
+   "text": "The system is designed to bring surgical accuracy to generative image editing, moving past the blunt transformations typical of older diffusion methods.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 228.38,
+   "text": "Instead of altering entire compositions or degrading neighboring details, it isolates and modifies targeted visual elements with remarkable fidelity.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 239.78,
+   "text": "The technology gives artists the ability to tweak localized textures, shift lighting accents, and refine micro-details without disrupting the surrounding layout.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 251.75,
+   "text": "This fine-grained control addresses one of the most frustrating pain points in modern design, where small retouching passes frequently corrupt established character or scene continuity.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 265.57,
+   "text": "Designers working in commercial retouching can now treat the generative engine like a digital scalpel rather than an unpredictable paintbrush.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 275.93,
+   "text": "Having that degree of predictability brings generative image pipelines significantly closer to standard studio finishing workflows.",
+   "segment": 0,
+   "story": 2
+  },
+  {
+   "t": 286.82,
+   "text": "To close our headlines tonight, market analysts are taking a sharp look at how generative shifts are shaking established creative software giants.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 296.9,
+   "text": "Financial commentator Oliver Renick noted on CNBC that Adobe has become the poster child of artificial intelligence disruption as enterprise software valuations navigate turbulence.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 311.7,
+   "text": "The observation places creative software titans alongside enterprise platforms like Salesforce in facing skepticism over how fast traditional tooling can adapt.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 324.62,
+   "text": "Investors and industry watchers are questioning whether traditional subscription suites can protect their moats when lightweight generative tools emerge every single week.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 336.65,
+   "text": "While legacy creative suites continue rolling out native generative features, the sheer pace of independent models challenges the standard user experience model.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 348.8,
+   "text": "For designers watching the industry evolve, this tension shows that mastering nimble, modular workflows matters far more than loyalty to any single brand.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 360.18,
+   "text": "The creative toolkit of tomorrow is clearly being written across open, flexible ecosystems rather than closed legacy environments.",
+   "segment": 0,
+   "story": 3
+  },
+  {
+   "t": 373.43,
+   "text": "Sliding into our trending code repositories, an intriguing project named Nostos from developer BinCVER has captured widespread attention in the world modeling space.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 386.05,
+   "text": "Nostos is an interactive artificial intelligence world model engineered with persistent three-dimensional scene memory.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 395.4,
+   "text": "The engine allows users to explore a virtual environment, leave a location, and return later to find that the world has remained completely consistent.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 406.95,
+   "text": "Remarkably, dynamic actors within the scene continue moving and evolving their state even while the camera travels elsewhere in the space.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 417.18,
+   "text": "Released with open weights and packaged as a Windows eleven single-graphics-card playable application, it brings previously unreachable simulation research straight to individual workstations.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 431.0,
+   "text": "For environment artists and game world builders, having local persistent memory opens up entirely new horizons for procedural narrative design and interactive concepting.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 444.18,
+   "text": "It represents a quiet but profound shift from static scene generation toward living, responsive virtual spaces.",
+   "segment": 1,
+   "story": 4
+  },
+  {
+   "t": 454.0,
+   "text": "Next up on the open-source front, a project called Hunyuan 3D Two Web UI is making waves for spatial artists.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 463.38,
+   "text": "Developed to streamline the creation of three-dimensional assets, this repository packages Tencent's underlying model into a clean, focused, browser-based workflow.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 475.98,
+   "text": "Rather than wrestling with intricate command-line scripts or tangled configuration files, creators can shape their ideas directly inside an accessible visual interface.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 488.43,
+   "text": "The system takes input concepts and synthesizes textured meshes with structured topology, ready for export into mainstream digital content creation tools.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 500.35,
+   "text": "By abstracting the heavy lifting of model inference into a tidy web layout, it lowers the barrier to entry for rapid spatial prototyping.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 510.45,
+   "text": "Concept artists and prop designers can quickly turn two-dimensional visual explorations into tangible digital assets without breaking their creative flow.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 522.25,
+   "text": "Having reliable local geometry generation running in a standard browser tab brings production-grade spatial drafting that much closer to daily studio reality.",
+   "segment": 1,
+   "story": 5
+  },
+  {
+   "t": 536.1,
+   "text": "Rounding out our repository highlights, developer PrivateInverter has published a dedicated distribution of ComfyUI built specifically for Windows environments.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 547.85,
+   "text": "The project delivers a node-based graphical interface, API, and backend runtime tailored for local diffusion workflows.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 557.42,
+   "text": "It enables creative technologists to construct complex image, video, and audio synthesis pipelines entirely on local hardware without depending on external cloud services.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 571.17,
+   "text": "Designed to be exceptionally fast, modular, and fully reproducible, the package optimizes dependency management so designers can get straight to building graph nodes.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 583.7,
+   "text": "Operating one hundred percent offline guarantees complete data privacy while eliminating unpredictable cloud hosting costs or unexpected service throttling.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 596.1,
+   "text": "For node-based designers who spend their days connecting latents, conditionings, and upscalers, having a turnkey, resilient local sandbox is an invaluable asset.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 608.73,
+   "text": "It offers a stable, grounded foundation where you can experiment freely without worrying about sudden breaking changes or external network lag.",
+   "segment": 1,
+   "story": 6
+  },
+  {
+   "t": 622.6,
+   "text": "Over on Hugging Face, the audio synthesis community has been buzzing around a fresh release called ACE Music V1 Flash.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 632.33,
+   "text": "This text-to-audio model is tuned for rapid generation, bringing high-speed audio and music rendering directly to creators' fingertips.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 642.38,
+   "text": "By optimizing the underlying architecture for low-latency generation, the model translates descriptive text prompts into rich acoustic soundscapes in seconds.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 653.95,
+   "text": "It handles atmospheric cues, instrumental timbres, and rhythmic pacing with surprising warmth and musical sensibility.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 663.3,
+   "text": "For sound designers scoring interactive projects or video editors assembling background beds on tight deadlines, the flash-tier speed makes iterative auditioning effortless.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 675.7,
+   "text": "Instead of waiting minutes for an audio track to compute, you can refine your descriptive prompts in real time until the mood aligns perfectly with your visual pacing.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 687.23,
+   "text": "It marks another welcome step forward in making acoustic generative tools as fluid and responsive as modern sketchpads.",
+   "segment": 2,
+   "story": 7
+  },
+  {
+   "t": 697.98,
+   "text": "Continuing through the community hub, an updated checkpoint titled Wan Two Point Two Image to Video Version Three is gathering rapid support.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 708.75,
+   "text": "The model builds upon the respected Wan video generation architecture, specializing in turning static source imagery into fluid, dynamic cinematic sequences.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 720.85,
+   "text": "This third iteration focuses on tightening temporal stability, helping preserve fine character features and environmental textures across prolonged camera sweeps.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 733.2,
+   "text": "It bridges the delicate boundary between convincing natural physics and the creative expressiveness artists demand when animating still artwork.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 743.98,
+   "text": "Because the weights are readily accessible on the hub, independent animators can easily pull them into custom rendering pipelines and experiment with prompt guidance.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 755.6,
+   "text": "For digital illustrators wanting to breathe motion into their static portfolio pieces, this refined checkpoint offers impressive fluidity without sacrificing original rendering fidelity.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 769.12,
+   "text": "It demonstrates once again how community fine-tunes can rapidly polish foundation weights into production-ready creative tools.",
+   "segment": 2,
+   "story": 8
+  },
+  {
+   "t": 780.17,
+   "text": "In our research spotlight tonight, an exciting new paper introduces TokenBrush, a method designed to solve a major headache in artistic three-dimensional design.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 791.95,
+   "text": "As photorealistic 3D Gaussian avatars become commonplace across gaming and virtual production, artists frequently want to redraw them in expressive illustration styles.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 804.62,
+   "text": "Traditional three-dimensional style transfer typically requires painstaking, per-scene optimization that merely retextures surfaces rather than genuinely redrawing the underlying character.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 818.9,
+   "text": "TokenBrush changes this dynamic by introducing a feed-forward model that restyles a complete 3D Gaussian avatar in a single, lightning-fast pass.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 830.7,
+   "text": "Using clever token modulation, the system captures the semantic essence of an artistic style image and redraws geometry and brushstrokes harmoniously.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 842.42,
+   "text": "This allows game developers and virtual world creators to produce stylized character variants instantly without dedicating hours of compute to per-avatar fine-tuning.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 855.42,
+   "text": "It provides a beautiful bridge between cutting-edge volumetric capture and the rich, expressive traditions of hand-crafted visual art.",
+   "segment": 2,
+   "story": 9
+  },
+  {
+   "t": 868.55,
+   "text": "That brings us to the close of our bulletin for this Sunday evening on Denoize FM.",
+   "segment": 3,
+   "story": -1
+  },
+  {
+   "t": 875.15,
+   "text": "As the last renders finish and your workspaces wind down for the night, remember that tools are at their best when they serve your artistic intuition, not the other way around.",
+   "segment": 3,
+   "story": -1
+  },
+  {
+   "t": 887.15,
+   "text": "Keep your graphs clean, your latents untangled, and give your mind the rest it deserves before the new week begins.",
+   "segment": 3,
+   "story": -1
+  },
+  {
+   "t": 895.42,
+   "text": "I am Bella, signing off into the quiet hours.",
+   "segment": 3,
+   "story": -1
+  },
+  {
+   "t": 899.5,
+   "text": "Sleep well, stay inspired, and we will talk again soon.",
+   "segment": 3,
+   "story": -1
+  }
+ ]
+}
